@@ -219,10 +219,16 @@
         .dot-g { background: #27c93f; }
         .terminal-filename { font-size: 0.75rem; color: var(--text-dim); margin-left: auto; }
         .terminal-body { padding: 1rem 1.2rem; font-size: 0.85rem; line-height: 1.8; }
-        .t-line { display: flex; gap: 1rem; }
-        .t-key { color: var(--text-dim); min-width: 90px; }
+        .t-line { display: flex; gap: 0.8rem; }
+        .t-key { color: var(--text-dim); min-width: 72px; }
         .t-prompt { color: var(--accent); }
         .nowrap { white-space: nowrap; }
+
+        /* Both roles share one line where there is room, otherwise one per line */
+        @media (max-width: 1110px) {
+            .role { display: block; }
+            .role-sep { display: none; }
+        }
 
         .flag {
             height: 0.8em;
@@ -522,7 +528,7 @@
                             <span class="terminal-filename">current_focus.sh</span>
                         </div>
                         <div class="terminal-body">
-                            <div class="t-line"><span class="t-prompt">$</span><span class="t-key">position</span><span class="t-val">Postdoc · CMVS, University of <span class="nowrap">Oulu <img class="flag" src="images/flags/fi.svg" alt="Finland"></span><br>Guest, Machine Learning Group, <span class="nowrap">UiT <img class="flag" src="images/flags/no.svg" alt="Norway"></span></span></div>
+                            <div class="t-line"><span class="t-prompt">$</span><span class="t-key">position</span><span class="t-val">Postdoc · CMVS, University of <span class="nowrap">Oulu <img class="flag" src="images/flags/fi.svg" alt="Finland"></span><span class="role-sep"> · </span><span class="role">Guest, Machine Learning Group, <span class="nowrap">UiT <img class="flag" src="images/flags/no.svg" alt="Norway"></span></span></span></div>
                             <div class="t-line"><span class="t-prompt">$</span><span class="t-key">research</span><span class="t-val">Multimodal · Efficient Vision · Medical Imaging</span></div>
                             <div class="t-line"><span class="t-prompt">$</span><span class="t-key">notable</span><span class="t-val">vGamba · iiANET</span></div>
                             <div class="t-line"><span class="t-prompt">$</span><span class="t-key">status</span><span class="t-val" style="color:var(--accent)">open to collaboration</span></div>
