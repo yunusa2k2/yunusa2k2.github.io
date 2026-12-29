@@ -1,296 +1,207 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
+    <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yunusa Haruna: Computer Vision Researcher</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <meta name="description" content="Postdoctoral researcher at CMVS, University of Oulu, and guest researcher at UiT The Arctic University of Norway, working on multimodal 2D/3D retinal imaging and efficient vision models.">
+
+    <!-- Link preview (LinkedIn, WhatsApp, X, ...) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yunusa2k2.github.io/">
+    <meta property="og:title" content="Yunusa Haruna: Computer Vision Researcher">
+    <meta property="og:description" content="Postdoctoral researcher at CMVS, University of Oulu, and guest researcher at UiT The Arctic University of Norway, working on multimodal 2D/3D retinal imaging and efficient vision models.">
+    <meta property="og:image" content="https://yunusa2k2.github.io/images/social-preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Yunusa Haruna, computer vision researcher">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..700;1,400..700&amp;family=Space+Mono&amp;display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            --bg: #080c10;
-            --surface: #0d1117;
-            --surface2: #111820;
-            --border: rgba(0,255,136,0.12);
-            --border-bright: rgba(0,255,136,0.35);
-            --accent: #00ff88;
-            --accent2: #00c4ff;
-            --accent3: #ff6b35;
-            --text: #c9d1d9;
-            --text-dim: #6e7681;
-            --text-bright: #f0f6fc;
-            --glow: 0 0 20px rgba(0,255,136,0.25);
-            --glow-blue: 0 0 20px rgba(0,196,255,0.2);
-            --font-mono: 'Space Mono', monospace;
-            --font-display: 'Syne', sans-serif;
-        }
-
-        [data-theme="light"] {
-            --bg: #f5f7fa;
+            --bg: #fbfcfb;
             --surface: #ffffff;
-            --surface2: #eef2f7;
-            --border: rgba(0, 150, 80, 0.15);
-            --border-bright: rgba(0, 150, 80, 0.4);
-            --accent: #007a42;
-            --accent2: #005fa3;
-            --accent3: #c04800;
-            --text: #24292f;
-            --text-dim: #57606a;
-            --text-bright: #0d1117;
-            --glow: 0 0 20px rgba(0, 150, 80, 0.12);
-            --glow-blue: 0 0 20px rgba(0, 100, 180, 0.12);
+            --surface2: #f0f4f2;
+            --border: #dde5e1;
+            --border-bright: #b3c4bc;
+            --accent: #1f7a55;
+            --on-accent: #ffffff;
+            --text: #2b3632;
+            --text-dim: #5d6b65;
+            --text-bright: #111a16;
+            --font-body: 'Schibsted Grotesk', system-ui, sans-serif;
+            --font-mono: 'Space Mono', ui-monospace, monospace;
         }
 
-        html { scroll-behavior: smooth; }
+        [data-theme="dark"] {
+            --bg: #0f1513;
+            --surface: #151d1a;
+            --surface2: #1b2521;
+            --border: #27332e;
+            --border-bright: #44564e;
+            --accent: #74cfa2;
+            --on-accent: #0f1513;
+            --text: #c9d4ce;
+            --text-dim: #8c9c94;
+            --text-bright: #eff5f2;
+        }
+
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
         body {
-            font-family: var(--font-mono);
+            font-family: var(--font-body);
+            font-size: 1.05rem;
+            line-height: 1.65;
             background: var(--bg);
             color: var(--text);
-            line-height: 1.7;
-            overflow-x: hidden;
-            transition: background 0.4s, color 0.4s;
         }
 
-        /* ── NOISE OVERLAY ── */
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-            pointer-events: none;
-            z-index: 0;
-            opacity: 0.5;
-        }
-
-        /* ── GRID BACKGROUND ── */
-        body::after {
-            content: '';
-            position: fixed;
-            inset: 0;
-            background-image:
-                linear-gradient(var(--border) 1px, transparent 1px),
-                linear-gradient(90deg, var(--border) 1px, transparent 1px);
-            background-size: 50px 50px;
-            pointer-events: none;
-            z-index: 0;
-        }
+        a { color: var(--accent); text-decoration: none; }
+        p a:hover, .end-row a:hover { text-decoration: underline; text-underline-offset: 3px; }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+        .wrap { max-width: 1080px; margin: 0 auto; padding: 0 2rem; }
 
         /* ── NAV ── */
         nav {
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(8, 12, 16, 0.85);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            background: var(--bg);
             border-bottom: 1px solid var(--border);
-            padding: 0 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 54px;
         }
 
-        [data-theme="light"] nav {
-            background: rgba(245, 247, 250, 0.88);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 0;
-        }
+        nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 1rem; }
+        .nav-links { display: flex; gap: 1.6rem; }
 
         .nav-links a {
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
+            font-size: 0.95rem;
             color: var(--text-dim);
             text-decoration: none;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            padding: 0 1.1rem;
-            height: 54px;
-            display: flex;
-            align-items: center;
-            border-bottom: 2px solid transparent;
-            transition: all 0.2s;
+            line-height: 56px;
         }
 
-        .nav-links a:hover {
-            color: var(--accent);
-            border-bottom-color: var(--accent);
-        }
-
-        .nav-right { display: flex; align-items: center; gap: 0.6rem; }
-
-        .nav-badge {
-            font-family: var(--font-mono);
-            font-size: 0.65rem;
-            color: var(--accent);
-            border: 1px solid var(--accent);
-            padding: 0.15rem 0.5rem;
-            border-radius: 2px;
-            letter-spacing: 0.1em;
-            opacity: 0.8;
-        }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent); }
 
         #theme-toggle {
+            flex-shrink: 0;
             background: none;
             border: 1px solid var(--border);
             color: var(--text-dim);
-            width: 32px;
-            height: 32px;
+            width: 34px;
+            height: 34px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+
+        #theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* ── OPENING ── */
+        .hero { display: flex; align-items: center; gap: 1.3rem; padding-top: 2.4rem; padding-bottom: 2rem; }
+
+        /* Robot face: blinks, glances left and right, and its lights flicker in turn */
+        .bot { flex-shrink: 0; width: 66px; height: 73px; overflow: visible; }
+        .bot circle { stroke-width: 19; }
+        .bot-eye { stroke: var(--text-bright); fill: var(--bg); transform-box: fill-box; transform-origin: center; animation: bot-blink 5s infinite; }
+        .bot-look { animation: bot-look 10s steps(1) infinite; }
+        .bot-light { animation: bot-light 5s steps(1) infinite; }
+        .bot-light.red { stroke: #b0524f; fill: #f2cdcd; }
+        .bot-light.blue { stroke: #6f8fc1; fill: #dbe7f8; }
+        .bot-light:nth-of-type(2) { animation-delay: 0.15s; }
+        .bot-light:nth-of-type(3) { animation-delay: 0.3s; }
+        .bot-light:nth-of-type(4) { animation-delay: 0.45s; }
+        .bot:hover .bot-eye { animation-duration: 1.2s; }
+        .bot:hover .bot-light { animation-duration: 0.9s; }
+
+        @keyframes bot-blink {
+            0%, 40%, 44%, 48%, 100% { transform: scaleY(1); }
+            42%, 46% { transform: scaleY(0.08); }
+        }
+
+        @keyframes bot-look {
+            0%, 72%, 100% { transform: none; }
+            52% { transform: translateX(-13px); }
+            62% { transform: translateX(13px); }
+        }
+
+        @keyframes bot-light {
+            0%, 8%, 100% { opacity: 1; }
+            5% { opacity: 0.25; }
+        }
+
+        .hero h1 {
+            font-size: clamp(1.7rem, 3vw, 2rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.025em;
+            color: var(--text-bright);
+        }
+
+        .hero-line {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: var(--text-dim);
+            margin-top: 0.35rem;
+        }
+
+
+        .btn {
+            font-size: 0.95rem;
+            font-weight: 500;
+            line-height: 1;
+            text-decoration: none;
+            color: var(--text-bright);
+            border: 1px solid var(--border-bright);
+            border-radius: 4px;
+            padding: 0.7rem 1rem;
+        }
+
+        .btn:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* ── SECTIONS: title on the left, content on the right ── */
+        .section {
+            display: grid;
+            grid-template-columns: 180px minmax(0, 1fr);
+            gap: 2.5rem;
+            padding: 3rem 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .section h2 { font-size: 1.3rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; color: var(--text-bright); }
+
+        .about-side img { width: 180px; height: 180px; object-fit: cover; border-radius: 6px; display: block; margin-top: 1.1rem; }
+        .icon-links { display: flex; justify-content: space-between; width: 180px; margin-top: 0.9rem; }
+
+        .icon-links a {
+            width: 40px;
+            height: 40px;
             display: flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
-            border-radius: 2px;
-            font-size: 0.9rem;
-            transition: all 0.2s;
-        }
-
-        #theme-toggle:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-
-        /* ── MAIN LAYOUT ── */
-        main {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 2rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* ── SECTION ── */
-        .section {
-            margin-bottom: 3rem;
-            opacity: 0;
-            animation: fadeUp 0.5s ease forwards;
-        }
-
-        .section-header {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 1.8rem;
-        }
-
-        .section-num {
-            font-family: var(--font-mono);
-            font-size: 0.65rem;
-            color: var(--accent);
-            letter-spacing: 0.1em;
-            opacity: 0.6;
-        }
-
-        .section h2 {
-            font-family: var(--font-display);
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--text-bright);
-            letter-spacing: -0.01em;
-        }
-
-        .section-line {
-            flex: 1;
-            height: 1px;
-            background: var(--border);
-        }
-
-        /* ── ABOUT ── */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 200px 1fr;
-            gap: 3rem;
-            align-items: start;
-        }
-
-        .about-photo-wrap {
-            position: relative;
-        }
-
-        .about-photo-wrap::before {
-            content: '';
-            position: absolute;
-            inset: -4px;
-            border: 1px solid var(--accent);
-            border-radius: 2px;
-            opacity: 0.4;
-            z-index: 0;
-        }
-
-        .about-photo-wrap::after {
-            content: '';
-            position: absolute;
-            inset: -8px;
-            border: 1px solid var(--accent);
-            border-radius: 2px;
-            opacity: 0.15;
-            z-index: 0;
-        }
-
-        .about-photo-wrap img {
-            width: 200px;
-            height: 200px;
-            object-fit: cover;
-            display: block;
-            border-radius: 2px;
-            position: relative;
-            z-index: 1;
-            filter: grayscale(15%);
-            transition: filter 0.3s;
-        }
-
-        .about-photo-wrap:hover img { filter: grayscale(0%); }
-
-        .about-meta {
-            display: flex;
-            flex-direction: column;
-            gap: 0.35rem;
-            margin-top: 1rem;
-        }
-
-        .meta-row {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.75rem;
             color: var(--text-dim);
+            border: 1px solid var(--border);
+            border-radius: 4px;
         }
 
-        .meta-row .ico { color: var(--accent); font-size: 0.8rem; }
+        .icon-links a:hover { color: var(--accent); border-color: var(--accent); }
+        .icon-links svg { width: 19px; height: 19px; fill: currentColor; }
 
-        .meta-row a {
-            color: var(--text-dim);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
+        .about-text p { text-wrap: pretty; max-width: 68ch; margin-bottom: 1.1rem; }
 
-        .meta-row a:hover { color: var(--accent); }
-
-        .about-text p {
-            font-size: 0.9rem;
-            color: var(--text);
-            margin-bottom: 1rem;
-            line-height: 1.9;
-        }
-
-        .about-text p:last-child { margin-bottom: 0; }
-
-        .highlight { color: var(--accent); }
-        .highlight2 { color: var(--accent2); }
-
-        /* ── TERMINAL BOX ── */
+        /* ── FOCUS BOX ── */
         .terminal-box {
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 4px;
             overflow: hidden;
-            margin-top: 1.5rem;
+            margin-top: 2rem;
+            font-family: var(--font-mono);
         }
 
         .terminal-bar {
@@ -306,867 +217,304 @@
         .dot-r { background: #ff5f56; }
         .dot-y { background: #ffbd2e; }
         .dot-g { background: #27c93f; }
-
-        .terminal-filename {
-            font-size: 0.68rem;
-            color: var(--text-dim);
-            margin-left: auto;
-            letter-spacing: 0.05em;
-        }
-
-        .terminal-body {
-            padding: 1rem 1.2rem;
-            font-size: 0.78rem;
-            line-height: 1.8;
-        }
-
+        .terminal-filename { font-size: 0.75rem; color: var(--text-dim); margin-left: auto; }
+        .terminal-body { padding: 1rem 1.2rem; font-size: 0.85rem; line-height: 1.8; }
         .t-line { display: flex; gap: 1rem; }
-        .t-key { color: var(--accent2); min-width: 120px; }
-        .t-val { color: var(--text); }
-        .t-prompt { color: var(--accent); margin-right: 0.5rem; }
+        .t-key { color: var(--text-dim); min-width: 90px; }
+        .t-prompt { color: var(--accent); }
+        .nowrap { white-space: nowrap; }
 
-        /* ── NEWS CARDS ── */
-        .news-grid {
+        .flag {
+            height: 0.8em;
+            width: auto;
+            vertical-align: -0.05em;
+            border-radius: 1px;
+            box-shadow: 0 0 0 1px rgba(128,128,128,0.35);
+        }
+
+        /* ── NEWS TIMELINE ── */
+        .news-item {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-        }
-
-        .news-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            padding: 1.2rem 1.4rem;
-            display: flex;
-            gap: 1rem;
-            align-items: flex-start;
-            transition: border-color 0.2s, box-shadow 0.2s;
+            grid-template-columns: 92px minmax(0, 1fr);
+            gap: 2.6rem;
+            padding-bottom: 1.5rem;
             position: relative;
-            overflow: hidden;
         }
 
-        .news-card::before {
+        .news-item::before {
             content: '';
             position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 2px;
+            left: calc(92px + 1.3rem);
+            top: 0.85em;
+            bottom: -0.85em;
+            width: 1px;
+            background: var(--border-bright);
+        }
+
+        .news-item::after {
+            content: '';
+            position: absolute;
+            left: calc(92px + 1.3rem - 4px);
+            top: 0.55em;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
             background: var(--accent);
-            transform: scaleY(0);
-            transition: transform 0.2s;
-            transform-origin: bottom;
+            box-shadow: 0 0 0 4px var(--bg);
         }
 
-        .news-card:hover {
-            border-color: var(--border-bright);
-            box-shadow: var(--glow);
-        }
-
-        .news-card:hover::before { transform: scaleY(1); }
-
-        .news-date {
-            font-family: var(--font-mono);
-            font-size: 0.65rem;
-            color: var(--accent);
-            background: rgba(0,255,136,0.08);
-            border: 1px solid rgba(0,255,136,0.2);
-            padding: 0.3rem 0.6rem;
-            border-radius: 2px;
-            white-space: nowrap;
-            letter-spacing: 0.05em;
-            flex-shrink: 0;
-        }
-
-        .news-text {
-            font-size: 0.82rem;
-            color: var(--text);
-            line-height: 1.7;
-        }
-
-        .news-text a {
-            color: var(--accent2);
-            text-decoration: none;
-            font-size: 0.75rem;
-            transition: color 0.2s;
-        }
-
-        .news-text a:hover { color: var(--accent); }
-
-        .news-emotion {
-            display: block;
-            font-size: 0.7rem;
-            color: var(--accent);
-            letter-spacing: 0.06em;
-            margin-bottom: 0.3rem;
-            opacity: 0.85;
-        }
+        .news-item.last::before,
+        #newsGrid:not(.open-all) .news-item:nth-child(5)::before { display: none; }
+        .news-date { font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.75rem; color: var(--text-dim); white-space: nowrap; }
+        .news-text { text-wrap: pretty; max-width: 62ch; }
+        .news-text strong { color: var(--text-bright); font-weight: 600; }
 
         /* ── PUBLICATIONS ── */
-        .pub-list {
+        .pub-item {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.6rem;
+            grid-template-columns: minmax(0, 1fr) 190px;
+            gap: 2rem;
+            align-items: start;
+            padding: 1.6rem 0;
+            border-bottom: 1px solid var(--border);
         }
 
-        .pub-item {
-            background: var(--surface);
+        .pub-item:first-of-type { padding-top: 0; }
+        .pub-item.no-fig { grid-template-columns: minmax(0, 1fr); }
+        .pub-type { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-dim); }
+        .pub-title { font-size: 1.12rem; font-weight: 600; line-height: 1.4; color: var(--text-bright); margin: 0.15rem 0 0.35rem; text-wrap: pretty; }
+        .pub-authors, .pub-venue { font-size: 0.97rem; line-height: 1.55; color: var(--text-dim); }
+        .pub-authors strong { color: var(--text-bright); font-weight: 700; }
+        .pub-venue { color: var(--text); font-style: italic; }
+        .pub-links { display: flex; gap: 0.5rem; margin-top: 0.8rem; }
+        .pub-links .btn { font-size: 0.85rem; padding: 0.45rem 0.75rem; }
+
+        .pub-fig {
+            background: #fff;
             border: 1px solid var(--border);
             border-radius: 4px;
-            padding: 1.2rem 1.4rem;
-            display: flex;
-            gap: 1.2rem;
-            align-items: flex-start;
-            transition: all 0.2s;
-            margin-bottom: 0.6rem;
-            position: relative;
-        }
-
-        .pub-item:hover {
-            border-color: var(--border-bright);
-            transform: translateX(4px);
-        }
-
-        .pub-badge {
-            font-family: var(--font-mono);
-            font-size: 0.6rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            padding: 0.3rem 0.6rem;
-            border-radius: 2px;
-            white-space: nowrap;
-            align-self: flex-start;
-        }
-
-        /* left column: badge stacked above thumbnail */
-        .pub-badge-col {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.5rem;
-            flex-shrink: 0;
-            width: 64px;
-        }
-
-        .pub-badge.journal {
-            color: var(--accent);
-            background: rgba(0,255,136,0.08);
-            border: 1px solid rgba(0,255,136,0.2);
-        }
-
-        .pub-badge.conf {
-            color: var(--accent2);
-            background: rgba(0,196,255,0.08);
-            border: 1px solid rgba(0,196,255,0.2);
-        }
-
-        .pub-content { flex: 1; }
-
-        .pub-title {
-            font-family: var(--font-display);
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: var(--text-bright);
-            margin-bottom: 0.3rem;
-            line-height: 1.4;
-        }
-
-        .pub-venue {
-            font-size: 0.75rem;
-            color: var(--text-dim);
-        }
-
-        .pub-venue a {
-            color: var(--accent2);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        .pub-venue a:hover { color: var(--accent); }
-
-        /* ── PUB ARCH THUMBNAIL ── */
-        .pub-arch-thumb {
-            width: 64px;
-            height: 52px;
-            border: 1px solid var(--border);
-            border-radius: 3px;
-            overflow: hidden;
-            cursor: pointer;
-            position: relative;
-            background: var(--surface2);
-            transition: border-color 0.2s, box-shadow 0.2s;
-            flex-shrink: 0;
-        }
-
-        .pub-arch-thumb:hover {
-            border-color: var(--border-bright);
-            box-shadow: var(--glow);
-        }
-
-        .pub-arch-thumb img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+            padding: 6px;
+            cursor: zoom-in;
             display: block;
-            transition: transform 0.3s;
+            width: 100%;
         }
 
-        .pub-arch-thumb:hover img { transform: scale(1.06); }
+        .pub-fig:hover { border-color: var(--accent); }
+        .pub-fig img { width: 100%; display: block; }
+        .pub-all { margin-top: 1.5rem; }
 
-        /* placeholder state */
-        .pub-arch-thumb.placeholder {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 2px;
+        .fold-hide { display: none; }
+        .open-all .fold-hide { display: grid; }
+
+        .fold-btn {
+            font: 500 0.95rem/1 var(--font-body);
+            color: var(--accent);
+            background: none;
+            border: 1px solid var(--border-bright);
+            border-radius: 4px;
+            padding: 0.7rem 1rem;
+            cursor: pointer;
         }
 
-        .pub-arch-thumb.placeholder::before {
-            content: '⬡';
-            font-size: 1rem;
-            color: var(--border-bright);
-            line-height: 1;
+        .fold-btn:hover { border-color: var(--accent); }
+        .end-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.6rem; }
+        #news .end-row { margin-top: 0.4rem; }
+
+        /* ── TUTORIALS ── */
+        .tut-card { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 1.8rem; align-items: center; }
+        .tut-card + .tut-card { margin-top: 2rem; }
+
+        .tut-thumb {
+            display: block;
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            overflow: hidden;
         }
 
-        .pub-arch-thumb.placeholder::after {
-            content: 'arch';
-            font-family: var(--font-mono);
-            font-size: 0.46rem;
-            letter-spacing: 0.1em;
-            color: var(--text-dim);
-            text-transform: uppercase;
-        }
+        .tut-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-        .pub-arch-thumb .zoom-hint {
+        .tut-play {
             position: absolute;
             inset: 0;
-            background: rgba(0,255,136,0.08);
+            margin: auto;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: var(--on-accent);
             display: flex;
             align-items: center;
             justify-content: center;
-            opacity: 0;
-            transition: opacity 0.2s;
-            font-size: 0.85rem;
+            padding-left: 4px;
         }
 
-        .pub-arch-thumb:hover .zoom-hint { opacity: 1; }
+        .tut-title { font-size: 1.12rem; font-weight: 600; color: var(--text-bright); }
+        .tut-desc { margin: 0.3rem 0 0.9rem; }
+        .tut-links { display: flex; gap: 0.5rem; }
+        .tut-links .btn { font-size: 0.85rem; padding: 0.45rem 0.75rem; }
+
+        /* ── GALLERY ── */
+        .gallery-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+
+        .gtab {
+            font: 500 0.9rem/1 var(--font-body);
+            padding: 0.55rem 0.85rem;
             border: 1px solid var(--border);
-        .pub-arch-cta {
-            font-family: var(--font-mono);
-            font-size: 0.58rem;
+            border-radius: 4px;
+            background: none;
             color: var(--text-dim);
-            letter-spacing: 0.06em;
-            opacity: 0.65;
+            cursor: pointer;
         }
 
-        /* ── ARCH LIGHTBOX ── */
-        #archModal {
+        .gtab:hover { border-color: var(--accent); color: var(--accent); }
+        .gtab.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+        .masonry { columns: 4; column-gap: 1.2rem; }
+        .m-item { break-inside: avoid; margin-bottom: 1.2rem; cursor: zoom-in; }
+        .m-item img { width: 100%; display: block; border-radius: 4px; }
+        .m-caption { font-size: 0.88rem; line-height: 1.45; color: var(--text-dim); padding-top: 0.4rem; }
+        .m-cat-tag { display: none; }
+
+        .m-item, .m-caption:empty { display: none; }
+        .m-item.shown { display: block; }
+        .gallery-note { color: var(--text-dim); }
+
+        /* ── PHOTO AND DIAGRAM VIEWERS ── */
+        .modal, #archModal {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.92);
+            background: rgba(8,12,10,0.93);
             z-index: 1000;
             align-items: center;
             justify-content: center;
-            backdrop-filter: blur(14px);
+            padding: 1rem;
         }
 
-        #archModal.open { display: flex; }
+        .modal.open, #archModal.open { display: flex; }
+        .modal-inner { position: relative; max-width: 84vw; display: flex; flex-direction: column; align-items: center; }
+        .modal-inner img { max-width: 100%; max-height: 82vh; object-fit: contain; border-radius: 4px; }
 
-        .arch-modal-inner {
-            position: relative;
-            max-width: min(860px, 92vw);
-            width: 100%;
-            background: var(--surface);
-            border: 1px solid var(--border-bright);
-            border-radius: 6px;
-            overflow: hidden;
-            box-shadow: 0 0 60px rgba(0,255,136,0.1);
-        }
-
-        .arch-modal-bar {
-            background: var(--surface2);
-            border-bottom: 1px solid var(--border);
-            padding: 0.6rem 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .arch-modal-bar .dot { width: 8px; height: 8px; border-radius: 50%; }
-
-        .arch-modal-label {
-            margin-left: auto;
-            font-family: var(--font-mono);
-            font-size: 0.65rem;
-            color: var(--text-dim);
-            letter-spacing: 0.06em;
-        }
-
-        #archModalClose {
-            background: none;
-            border: none;
-            color: var(--text-dim);
+        .modal-close, .modal-nav, #archModalClose {
+            background: #fff;
+            color: #111a16;
+            border: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
             font-size: 1rem;
             cursor: pointer;
-            padding: 0 0.2rem;
-            transition: color 0.2s;
         }
 
-        #archModalClose:hover { color: var(--accent); }
+        .modal-close, #archModalClose { position: fixed; top: 16px; right: 16px; z-index: 2; }
+        .modal-nav { position: fixed; top: 50%; transform: translateY(-50%); z-index: 2; }
+        .modal-nav.mprev { left: 12px; }
+        .modal-nav.mnext { right: 12px; }
+        .modal-cap, .modal-counter, .arch-modal-caption { color: #d5dfda; font-size: 0.92rem; text-align: center; margin-top: 0.7rem; }
+        .modal-counter { font-family: var(--font-mono); font-size: 0.78rem; margin-top: 0.2rem; }
+        #archModalImg { display: block; max-width: min(1100px, 92vw); max-height: 80vh; background: #fff; padding: 1rem; border-radius: 4px; }
 
-        .arch-modal-img-wrap {
-            padding: 1.5rem;
-            min-height: 260px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--bg);
-        }
-
-        /* placeholder view inside modal */
-        .arch-modal-placeholder {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 1rem;
-            width: 100%;
-            min-height: 240px;
-            border: 1px dashed var(--border-bright);
-            border-radius: 4px;
-            padding: 2rem;
-        }
-
-        .arch-modal-placeholder .ph-icon {
-            font-size: 2.5rem;
-            opacity: 0.3;
-        }
-
-        .arch-modal-placeholder .ph-filename {
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            color: var(--accent);
-            letter-spacing: 0.08em;
-            background: rgba(0,255,136,0.07);
-            border: 1px solid rgba(0,255,136,0.2);
-            padding: 0.35rem 0.9rem;
-            border-radius: 3px;
-        }
-
-        .arch-modal-placeholder .ph-hint {
-            font-family: var(--font-mono);
-            font-size: 0.68rem;
-            color: var(--text-dim);
-            letter-spacing: 0.05em;
-            text-align: center;
-            line-height: 1.8;
-        }
-
-        #archModalImg {
-            max-width: 100%;
-            max-height: 72vh;
-            object-fit: contain;
-            border-radius: 3px;
-            display: none;
-        }
-
-        .arch-modal-footer {
-            padding: 0.8rem 1.2rem;
-            border-top: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .arch-modal-caption {
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            color: var(--text-dim);
-        }
-
-        .arch-modal-caption::before { content: '// '; color: var(--accent); }
-
-        .arch-modal-type {
-            font-family: var(--font-mono);
-            font-size: 0.6rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            padding: 0.2rem 0.55rem;
-            border-radius: 2px;
-        }
-
-        .arch-modal-type.journal {
-            color: var(--accent);
-            border: 1px solid rgba(0,255,136,0.25);
-            background: rgba(0,255,136,0.07);
-        }
-
-        .arch-modal-type.conf {
-            color: var(--accent2);
-            border: 1px solid rgba(0,196,255,0.25);
-            background: rgba(0,196,255,0.07);
-        }
-
-        /* ── GALLERY ── */
-        .gallery-tabs {
-            display: flex;
-            gap: 0.5rem;
-            margin-bottom: 1.5rem;
-            flex-wrap: wrap;
-        }
-
-        .gtab {
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            padding: 0.35rem 0.9rem;
-            border: 1px solid var(--border);
-            border-radius: 2px;
-            background: transparent;
-            color: var(--text-dim);
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .gtab:hover { border-color: var(--border-bright); color: var(--text); }
-
-        .gtab.active {
-            background: var(--accent);
-            color: #000;
-            border-color: var(--accent);
-        }
-
-        .masonry {
-            columns: 4;
-            column-gap: 10px;
-        }
-
-        @media (max-width: 768px) { .masonry { columns: 2; } }
-        @media (max-width: 480px) { .masonry { columns: 1; } }
-
-        .m-item {
-            break-inside: avoid;
-            margin-bottom: 10px;
-            position: relative;
-            overflow: hidden;
-            border-radius: 3px;
-            cursor: pointer;
-            border: 1px solid var(--border);
-            transition: border-color 0.2s;
-        }
-
-        .m-item:hover { border-color: var(--border-bright); }
-
-        .m-item img {
-            width: 100%;
-            display: block;
-            transition: transform 0.4s ease, filter 0.3s;
-            filter: brightness(0.88);
-        }
-
-        .m-item:hover img {
-            transform: scale(1.04);
-            filter: brightness(1);
-        }
-
-        .m-caption {
-            position: absolute;
-            bottom: 0; left: 0; right: 0;
-            padding: 0.8rem 0.9rem 0.6rem;
-            background: linear-gradient(transparent, rgba(0,0,0,0.82));
-            font-family: var(--font-mono);
-            font-size: 0.68rem;
-            color: #fff;
-            letter-spacing: 0.04em;
-            opacity: 0;
-            transform: translateY(6px);
-            transition: all 0.25s;
-        }
-
-        .m-caption::before { content: '// '; color: var(--accent); }
-        .m-item:hover .m-caption { opacity: 1; transform: translateY(0); }
-
-        .m-cat-tag {
-            position: absolute;
-            top: 8px; right: 8px;
-            font-family: var(--font-mono);
-            font-size: 0.6rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            padding: 0.2rem 0.5rem;
-            border-radius: 2px;
-            opacity: 0.85;
-        }
-
-        .tag-coffee { background: rgba(255,107,53,0.85); color: #fff; }
-        .tag-cats   { background: rgba(0,196,255,0.85);  color: #000; }
-        .tag-life   { background: rgba(0,255,136,0.85);  color: #000; }
-
-        .m-item.hidden {
-            display: none;
-        }
-
-        /* ── MODAL ── */
-        .modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.94);
-            z-index: 999;
-            align-items: center;
-            justify-content: center;
-            backdrop-filter: blur(10px);
-        }
-
-        .modal.open { display: flex; }
-
-        .modal-inner {
-            position: relative;
-            max-width: 88vw;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .modal-inner img {
-            max-width: 100%;
-            max-height: 82vh;
-            object-fit: contain;
-            border-radius: 3px;
-            border: 1px solid var(--border);
-        }
-
-        .modal-close {
-            position: absolute;
-            top: -14px;
-            right: -14px;
-            width: 28px;
-            height: 28px;
-            background: var(--accent);
-            color: #000;
-            border: none;
-            border-radius: 50%;
-            font-size: 0.85rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            z-index: 2;
-        }
-
-        .modal-nav {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(0,0,0,0.55);
-            border: 1px solid var(--border-bright);
-            color: var(--accent);
-            width: 38px; height: 38px;
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer; font-size: 1rem; border-radius: 2px;
-            backdrop-filter: blur(6px);
-            transition: all 0.2s;
-        }
-
-        .modal-nav:hover { background: var(--accent); color: #000; }
-        .modal-nav.mprev { left: -52px; }
-        .modal-nav.mnext { right: -52px; }
-
-        .modal-cap {
-            text-align: center;
-            font-family: var(--font-mono);
-            font-size: 0.73rem;
-            color: var(--text-dim);
-            margin-top: 0.75rem;
-        }
-
-        .modal-cap::before { content: '// '; color: var(--accent); }
-
-        .modal-counter {
-            font-family: var(--font-mono);
-            font-size: 0.65rem;
-            color: var(--text-dim);
-            margin-top: 0.3rem;
-            letter-spacing: 0.08em;
-        }
-
-        /* ── VISITOR MAP ── */
-        .visitor-wrap {
-            border-top: 1px solid var(--border);
-            padding: 2.5rem 2rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .visitor-inner {
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .visitor-label {
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            color: var(--text-dim);
-            margin-bottom: 1.2rem;
-            letter-spacing: 0.05em;
-        }
-
-        .v-prompt { color: var(--accent); margin-right: 0.4rem; }
-        .v-arg    { color: var(--accent2); }
-
-        .visitor-map {
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            overflow: hidden;
-            background: var(--surface);
-            padding: 1rem;
-            display: flex;
-            justify-content: center;
-        }
-
-        .visitor-map img { max-width: 100%; border-radius: 2px; }
+        .visitor-map { display: block; max-width: 100%; border-radius: 4px; }
 
         /* ── FOOTER ── */
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 1.5rem 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            max-width: 1100px;
-            margin: 3rem auto 0;
-            position: relative;
-            z-index: 1;
+        footer { border-top: 1px solid var(--border); color: var(--text-dim); font-size: 0.92rem; }
+        footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 2rem; padding-top: 1.6rem; padding-bottom: 2.2rem; }
+
+        /* ── SMALLER SCREENS ── */
+        @media (max-width: 860px) {
+            .section { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; padding: 2.4rem 0; }
+            .masonry { columns: 2; }
         }
 
-        .footer-left {
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            color: var(--text-dim);
+        @media (max-width: 600px) {
+            body { font-size: 1rem; }
+            .wrap { padding: 0 1.25rem; }
+            .nav-links { gap: 0.95rem; }
+            .nav-links a { font-size: 0.88rem; }
+            .hero { padding-top: 2.2rem; padding-bottom: 2.2rem; }
+            .hero { gap: 1rem; }
+            .bot { width: 54px; height: 60px; }
+            .hero-line { font-size: 0.95rem; }
+            .terminal-body { padding: 1rem; font-size: 0.8rem; }
+            .t-line { display: grid; grid-template-columns: auto 1fr; gap: 0 0.6rem; margin-bottom: 0.5rem; }
+            .t-val { grid-column: 2; }
+            .news-item { grid-template-columns: minmax(0, 1fr); gap: 0; padding-left: 1.5rem; }
+            .news-item::before { left: 4px; }
+            .news-item::after { left: 0; }
+            .pub-item { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+            .pub-fig { max-width: 260px; }
+            .tut-card { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
         }
 
-        .footer-left span { color: var(--accent); }
-
-        .footer-right {
-            font-family: var(--font-mono);
-            font-size: 0.68rem;
-            color: var(--text-dim);
-            letter-spacing: 0.08em;
-        }
-
-        /* ── FOLD ── */
-        .fold-hide { display: none; }
-
-        .fold-btn-wrap {
-            display: flex;
-            justify-content: center;
-            margin-top: 1rem;
-        }
-
-        .fold-btn {
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--text-dim);
-            background: transparent;
-            border: 1px solid var(--border);
-            padding: 0.45rem 1.4rem;
-            border-radius: 2px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: all 0.2s;
-        }
-
-        .fold-btn:hover {
-            border-color: var(--border-bright);
-            color: var(--accent);
-        }
-
-        .fold-arrow {
-            display: inline-block;
-            transition: transform 0.25s;
-        }
-
-        .fold-btn.open .fold-arrow { transform: rotate(180deg); }
-
-        /* ── ANIMATIONS ── */
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(16px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .section:nth-child(1) { animation-delay: 0.1s; }
-        .section:nth-child(2) { animation-delay: 0.2s; }
-        .section:nth-child(3) { animation-delay: 0.3s; }
-        .section:nth-child(4) { animation-delay: 0.4s; }
-        .section:nth-child(5) { animation-delay: 0.5s; }
-
-        /* ── SCROLLBAR ── */
-        ::-webkit-scrollbar { width: 4px; }
-        ::-webkit-scrollbar-track { background: var(--bg); }
-        ::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 2px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
-
-        /* ── RESPONSIVE ── */
-        @media (max-width: 768px) {
-            main { padding: 1.5rem; }
-            .about-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-            .about-photo-wrap { max-width: 160px; }
-            .about-photo-wrap img { width: 160px; height: 160px; }
-            .news-grid { grid-template-columns: 1fr; }
-            .pub-list { grid-template-columns: 1fr; }
-            .nav-links a { padding: 0 0.6rem; font-size: 0.65rem; }
-            .nav-badge { display: none; }
-            footer { flex-direction: column; gap: 0.5rem; text-align: center; }
-        }
-
-        /* ── TERMINAL INTRO ── */
-        #terminal-intro {
-            position: fixed;
-            inset: 0;
-            background: #0a0a0a;
-            z-index: 9999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: opacity 0.6s ease;
-        }
-        #terminal-intro.fade-out {
-            opacity: 0;
-            pointer-events: none;
-        }
-        #terminal-intro-box {
-            width: min(700px, 90vw);
-            background: #111;
-            border: 1px solid #2a2a2a;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 0 60px rgba(0,255,136,0.08);
-        }
-        .ti-bar {
-            background: #1a1a1a;
-            padding: 10px 14px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            border-bottom: 1px solid #222;
-        }
-        .ti-dot {
-            width: 12px; height: 12px;
-            border-radius: 50%;
-        }
-        .ti-title {
-            margin-left: 8px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
-            color: #555;
-        }
-        #ti-body {
-            padding: 24px 28px 8px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
-            line-height: 1.8;
-            min-height: 160px;
-            color: #ccc;
-        }
-        #ti-body .ti-prompt { color: #00ff88; margin-right: 8px; }
-        #ti-body .ti-cmd   { color: #fff; }
-        #ti-body .ti-out   { color: #888; display: block; padding-left: 16px; }
-        #ti-body .ti-name  { color: #00ff88; font-weight: 700; }
-        #ti-body .ti-role  { color: #7eb8f7; }
-        #ti-body .cursor   { display: inline-block; width: 9px; height: 1em;
-                             background: #00ff88; margin-left: 2px;
-                             animation: blink 0.8s step-end infinite; vertical-align: middle; }
-        @keyframes blink { 50% { opacity: 0; } }
-        #ti-skip {
-            text-align: center;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.65rem;
-            color: #333;
-            padding: 14px;
-            letter-spacing: 0.05em;
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .bot * { animation: none !important; }
         }
     </style>
 </head>
-<body>
-
-    <!-- ── TERMINAL INTRO ── -->
-    <div id="terminal-intro">
-        <div id="terminal-intro-box">
-            <div class="ti-bar">
-                <div class="ti-dot" style="background:#ff5f57"></div>
-                <div class="ti-dot" style="background:#febc2e"></div>
-                <div class="ti-dot" style="background:#28c840"></div>
-                <span class="ti-title">yunusa@cmvs ~ zsh</span>
-            </div>
-            <div id="ti-body"></div>
-            <div id="ti-skip">press any key to skip_</div>
-        </div>
-    </div>
+<body id="top">
 
     <!-- ── NAV ── -->
     <nav>
-        <div class="nav-links">
-            <a href="#top">Home</a>
-            <a href="#about">About</a>
-            <a href="#news">News</a>
-            <a href="#publications">Papers</a>
-            <a href="#gallery">Gallery</a>
-        </div>
-        <div class="nav-right">
-            <span class="nav-badge">NewraLab</span>
-            <button id="theme-toggle" aria-label="Toggle theme" title="Toggle light/dark">
-                <span class="theme-icon">◑</span>
-            </button>
+        <div class="wrap">
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#news">News</a>
+                <a href="#publications">Papers</a>
+                <a href="#tutorials">Tutorials</a>
+                <a href="#gallery">Gallery</a>
+            </div>
+            <button id="theme-toggle" aria-label="Switch between light and dark" title="Light / dark"><span class="theme-icon">◑</span></button>
         </div>
     </nav>
 
-    <main>
+    <!-- ── OPENING ── -->
+    <header class="hero wrap">
+        <svg class="bot" viewBox="84 105 278 308" role="img" aria-label="Small robot face, blinking">
+            <g class="bot-look">
+                <circle class="bot-eye" cx="129" cy="150" r="28.5"/>
+                <circle class="bot-eye" cx="318" cy="150" r="28.5"/>
+            </g>
+            <circle class="bot-light red" cx="129" cy="263" r="28.5"/>
+            <circle class="bot-light blue" cx="224" cy="263" r="28.5"/>
+            <circle class="bot-light red" cx="318" cy="263" r="28.5"/>
+            <circle class="bot-light blue" cx="224" cy="367" r="28.5"/>
+        </svg>
+        <div>
+            <h1>Yunusa Haruna</h1>
+            <p class="hero-line">Computer&nbsp;Vision&nbsp;· Medical&nbsp;Image&nbsp;Analysis&nbsp;· AI4Science&nbsp;· Multimodal</p>
+        </div>
+    </header>
+
+    <main class="wrap">
         <!-- ── ABOUT ── -->
         <section class="section" id="about">
-            <div class="section-header">
-                <span class="section-num">01</span>
+            <div class="about-side">
                 <h2>About</h2>
-                <div class="section-line"></div>
-            </div>
-            <div class="about-grid">
-                <div>
-                    <div class="about-photo-wrap">
-                        <img src="images/profilee.jpg" alt="Yunusa Haruna">
-                    </div>
-                    <div class="about-meta">
-                        <div class="meta-row"><span class="ico">📍</span> Oulu, Finland</div>
-                        <div class="meta-row"><span class="ico">✉</span> <a href="mailto:yunusa2k2@gmail.com">yunusa2k2[at]gmail</a></div>
-                        <div class="meta-row"><span class="ico">🔗</span> <a href="https://www.linkedin.com/in/yunusa2k2/" target="_blank">LinkedIn</a></div>
-                        <div class="meta-row"><span class="ico">⌥</span> <a href="https://github.com/yunusa2k2" target="_blank">GitHub</a></div>
-                        <div class="meta-row"><span class="ico">◈</span> <a href="https://scholar.google.com/citations?user=u7pm-hAAAAAJ&hl=en" target="_blank">Google Scholar</a></div>
-                    </div>
+                <img src="images/profilee.jpg" alt="Yunusa Haruna">
+                <div class="icon-links">
+                    <a href="https://scholar.google.com/citations?user=u7pm-hAAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a>
+                    <a href="https://github.com/yunusa2k2" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+                    <a href="https://www.linkedin.com/in/yunusa2k2/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                    <a href="mailto:yunusa2k2@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a1 1 0 0 1 1 1v.6l-11 7.1L1 5.6V5a1 1 0 0 1 1-1zm-1 4v11a1 1 0 0 0 1 1h20a1 1 0 0 0 1-1V8l-11 7.1z"/></svg></a>
                 </div>
+            </div>
+            <div>
                 <div class="about-text">
                     <p>
-                        Yunusa is a postdoctoral researcher at the <span class="highlight">Center for Machine Vision and Signal Analysis (CMVS)</span>, University of Oulu, Finland, and a visiting researcher with the 
-                        <span class="highlight2">Machine Learning Group at UiT The Arctic University of Norway</span>. His work at CMVS focuses on developing efficient alternatives to Transformer models using physically 
-                        inspired dynamical systems, particularly state-space models to improve long-range dependency learning in visual data, with applications to multimodal medical imaging.
+                        Yunusa Haruna is a postdoctoral researcher at the <a href="https://oulu.fi/cmvs" target="_blank" rel="noopener">Center for Machine Vision and Signal Analysis (CMVS)</a>, <a href="https://www.oulu.fi" target="_blank" rel="noopener">University of Oulu</a>, Finland, and a guest researcher with the <a href="https://uit.no/research/machinelearning" target="_blank" rel="noopener">Machine Learning Group</a> at <a href="https://www.visual-intelligence.no/" target="_blank" rel="noopener">Visual Intelligence</a>, <a href="https://en.uit.no" target="_blank" rel="noopener">UiT The Arctic University of Norway</a>. He currently works on multimodal 2D/3D retinal imaging.
                     </p>
                     <p>
-                        His notable work includes <span class="highlight">vGamba</span>, with publications in top-tier venues such as <span class="highlight2">TMLR, ICCV, and COLING</span>, alongside several SCI-indexed journals and conferences. 
-                        He obtained his PhD in Pattern Recognition and Intelligent Systems from <span class="highlight">Beihang University, Beijing, China</span>. 
-                        During his doctoral studies, he interned at X-Lab (Tsinghua University) in popular robotics, Pegasus AI, and China Mobile International. 
-                        He is also the founder of NewraLab, Suzhou, China; an AI research and development lab focused on lightweight, edge-ready architectures for emerging regions and low-resource environments.
+                        His notable work includes <a href="https://arxiv.org/abs/2503.21262" target="_blank" rel="noopener">vGamba</a>, and he has published in TMLR, COLING, and ICCV Workshops. He holds a PhD in Pattern Recognition and Intelligent Systems from <a href="https://ev.buaa.edu.cn/About.htm" target="_blank" rel="noopener">Beihang University</a>, Beijing. During his doctorate, he interned at Popular Robotics (X-Lab, Tsinghua University), Pegasus AI, and China Mobile International. He is also the founder of NewraLab in Suzhou, China, an AI lab building lightweight, edge-ready models for low-resource environments and emerging regions.
                     </p>
                     <p>
-                        He holds an MSc in Computer Information Systems from Yakın Doğu Üniversitesi, Nicosia, Cyprus and a BSc in Computer Science from Bayero University, Kano, Nigeria. 
-                        He has mentored PhD and master's students and contributed to research supervision in computer vision and deep learning. 
-                        Outside research, it's coffee, cooking, football and boxing.
+                        He holds an MSc in Computer Information Systems from Yakın Doğu Üniversitesi, Nicosia, Cyprus and a BSc in Computer Science from Bayero University, Kano, Nigeria. He has mentored PhD and master's students and contributed to research supervision in computer vision and deep learning. Outside research, it's coffee, cooking, football and boxing.
                     </p>
-                    <div class="terminal-box">
+                </div>
+                <div class="terminal-box">
                         <div class="terminal-bar">
                             <div class="dot dot-r"></div>
                             <div class="dot dot-y"></div>
@@ -1174,212 +522,488 @@
                             <span class="terminal-filename">current_focus.sh</span>
                         </div>
                         <div class="terminal-body">
-                            <div class="t-line"><span class="t-prompt">$</span><span class="t-key">position</span><span class="t-val">Postdoc · CMVS, University of Oulu, Finland · Visiting, UiT Norway</span></div>
-                            <div class="t-line"><span class="t-prompt">$</span><span class="t-key">research</span><span class="t-val">State-Space Models · Efficient Vision · Medical Imaging</span></div>
+                            <div class="t-line"><span class="t-prompt">$</span><span class="t-key">position</span><span class="t-val">Postdoc · CMVS, University of <span class="nowrap">Oulu <img class="flag" src="images/flags/fi.svg" alt="Finland"></span><br>Guest, Machine Learning Group, <span class="nowrap">UiT <img class="flag" src="images/flags/no.svg" alt="Norway"></span></span></div>
+                            <div class="t-line"><span class="t-prompt">$</span><span class="t-key">research</span><span class="t-val">Multimodal · Efficient Vision · Medical Imaging</span></div>
                             <div class="t-line"><span class="t-prompt">$</span><span class="t-key">notable</span><span class="t-val">vGamba · iiANET</span></div>
                             <div class="t-line"><span class="t-prompt">$</span><span class="t-key">status</span><span class="t-val" style="color:var(--accent)">open to collaboration</span></div>
                         </div>
                     </div>
-                </div>
             </div>
         </section>
 
         <!-- ── NEWS ── -->
         <section class="section" id="news">
-            <div class="section-header">
-                <span class="section-num">02</span>
-                <h2>News</h2>
-                <div class="section-line"></div>
-            </div>
-            <div class="news-grid" id="newsGrid">
-                <div class="news-card">
-                    <span class="news-date">May 2025</span>
-                    <p class="news-text"><span class="news-emotion">🎯 Excited!</span> Joining <span class="highlight">Qing Liu's</span> research group at <strong>CMVS, University of Oulu</strong> as a postdoctoral researcher in medical imaging.</p>
+            <h2>News</h2>
+            <div>
+                <div id="newsGrid">
+                    <div class="news-item">
+                        <span class="news-date">Sept. 2026</span>
+                        <p class="news-text">Travelled to Oslo for the three-day <strong>Visual Intelligence Day</strong> event, where I presented our initial work on multimodal retinal imaging as a poster and an oral talk.</p>
+                    </div>
+                    <div class="news-item">
+                        <span class="news-date">Aug. 2026</span>
+                        <p class="news-text">Visiting the <strong>Machine Learning Group at Visual Intelligence, UiT</strong>, to work on multimodal retinal imaging.</p>
+                    </div>
+                    <div class="news-item">
+                        <span class="news-date">May 2026</span>
+                        <p class="news-text">Joining Qing Liu's research group at <strong>CMVS, University of Oulu</strong> as a postdoctoral researcher in medical imaging.</p>
+                    </div>
+                    <div class="news-item">
+                        <span class="news-date">Jan. 2026</span>
+                        <p class="news-text"><strong>iiANET</strong> accepted at <strong>TMLR</strong> — Transactions on Machine Learning Research. Years of work, finally in print. <a href="https://openreview.net/forum?id=HGSjlgFodQ" target="_blank" rel="noopener">[link]</a></p>
+                    </div>
+                    <div class="news-item">
+                        <span class="news-date">Jan. 2026</span>
+                        <p class="news-text"><strong>KonvLiNA</strong> published in <em>Multimedia Systems</em> — integrating Kolmogorov-Arnold Networks with Linear Nyström Attention for crop disease detection. <a href="https://link.springer.com/article/10.1007/s00530-025-02126-4" target="_blank" rel="noopener">[link]</a></p>
+                    </div>
+                    <div class="news-item fold-hide">
+                        <span class="news-date">Oct. 2025</span>
+                        <p class="news-text"><strong>Tiny-vGamba</strong> presented as an oral at the <strong>ICCV 2025 Workshop</strong> on Efficient Computing under Limited Resources. <a href="https://doi.org/10.1109/iccvw69036.2025.00324" target="_blank" rel="noopener">[link]</a></p>
+                    </div>
+                    <div class="news-item fold-hide">
+                        <span class="news-date">Mar. 2025</span>
+                        <p class="news-text">Selected for <strong>Google's TPU Research Cloud (TRC) Program</strong>, gaining access to TPU infrastructure to accelerate research in VLMs.</p>
+                    </div>
+                    <div class="news-item fold-hide">
+                        <span class="news-date">Mar. 2025</span>
+                        <p class="news-text">Our work on the synergies of hybrid Vision Transformers and CNNs was published in <em>Engineering Applications of Artificial Intelligence</em>. <a href="https://www.sciencedirect.com/science/article/pii/S0952197625000570" target="_blank" rel="noopener">[link]</a></p>
+                    </div>
+                    <div class="news-item fold-hide">
+                        <span class="news-date">Feb. 2025</span>
+                        <p class="news-text">NewraLab selected for the <strong>NVIDIA Inception Program</strong>, joining NVIDIA's global startup ecosystem for AI companies.</p>
+                    </div>
+                    <div class="news-item fold-hide">
+                        <span class="news-date">Dec. 2024</span>
+                        <p class="news-text">MambaForGCN accepted at COLING 2025 — enhancing long-range dependency with SSM and Kolmogorov-Arnold Networks for ABSA. <a href="https://aclanthology.org/2025.coling-main.148/" target="_blank" rel="noopener">[link]</a></p>
+                    </div>
+                    <div class="news-item fold-hide">
+                        <span class="news-date">Dec. 2024</span>
+                        <p class="news-text">Presented iiANET at ACCV Workshop — <a href="https://cv4dc.github.io/2024/" target="_blank" rel="noopener">Computer Vision for Developing Countries</a>, Hanoi, Vietnam. <a href="https://openreview.net/pdf?id=0hflIWFh5R" target="_blank" rel="noopener">[paper]</a> <a href="files/iiANET.pptx" target="_blank">[slides]</a></p>
+                    </div>
+                    <div class="news-item fold-hide last">
+                        <span class="news-date">Oct. 2024</span>
+                        <p class="news-text">KonvLiNA presented at ICMV 2024, Edinburgh — integrating KAN with Linear Nyström Attention for crop field detection. <a href="https://doi.org/10.1117/12.3055084" target="_blank" rel="noopener">[link]</a></p>
+                    </div>
                 </div>
-                <div class="news-card">
-                    <span class="news-date">Jan. 2026</span>
-                    <p class="news-text"><span class="news-emotion">🎉 Thrilled!</span> <strong>iiANET</strong> accepted at <strong>TMLR</strong> — Transactions on Machine Learning Research. Years of work, finally in print.</p>
-                </div>
-                <div class="news-card">
-                    <span class="news-date">Mar. 2025</span>
-                    <p class="news-text"><span class="news-emotion">🚀 Excited!</span> Selected for <strong>Google's TPU Research Cloud (TRC) Program</strong>, gaining access to TPU infrastructure to accelerate research in VLMs.</p>
-                </div>
-                <div class="news-card">
-                    <span class="news-date">Feb. 2025</span>
-                    <p class="news-text"><span class="news-emotion">🙌 Excited!</span> NewraLab selected for the <strong>NVIDIA Inception Program</strong>, joining NVIDIA's global startup ecosystem for AI companies.</p>
-                </div>
-                <div class="news-card fold-hide">
-                    <span class="news-date">Mar. 2025</span>
-                    <p class="news-text">Our work on the synergies of hybrid Vision Transformers and CNNs was published in <em>Engineering Applications of Artificial Intelligence</em>. <a href="https://www.sciencedirect.com/science/article/abs/pii/S0952197625000570" target="_blank">[link →]</a></p>
-                </div>
-                <div class="news-card fold-hide">
-                    <span class="news-date">Dec. 2024</span>
-                    <p class="news-text">MambaForGCN accepted at COLING 2025 — enhancing long-range dependency with SSM and Kolmogorov-Arnold Networks for ABSA. <a href="https://lnkd.in/eyH83y4s" target="_blank">[link →]</a></p>
-                </div>
-                <div class="news-card fold-hide">
-                    <span class="news-date">Oct. 2024</span>
-                    <p class="news-text">KonvLiNA presented at ICMV 2024, Edinburgh — integrating KAN with Linear Nyström Attention for crop field detection. <a href="https://lnkd.in/eyH83y4s" target="_blank">[link →]</a></p>
-                </div>
-                <div class="news-card fold-hide">
-                    <span class="news-date">Dec. 2023</span>
-                    <p class="news-text">Presented iiANET at ACCV Workshop — Computer Vision for Developing Countries, Hanoi, Vietnam. <a href="files/iiANET.pptx" target="_blank">[slides →]</a></p>
-                </div>
-            </div>
-            <div class="fold-btn-wrap">
-                <button class="fold-btn" id="newsFoldBtn" onclick="toggleFold('newsGrid','newsFoldBtn')">
-                    <span>Show more</span> <span class="fold-arrow">↓</span>
-                </button>
+                <div class="end-row"><button class="fold-btn" type="button" aria-expanded="false" onclick="toggleFold('newsGrid', this)">Show all</button></div>
             </div>
         </section>
 
         <!-- ── PUBLICATIONS ── -->
         <section class="section" id="publications">
-            <div class="section-header">
-                <span class="section-num">03</span>
-                <h2>Publications</h2>
-                <div class="section-line"></div>
+            <h2>Publications</h2>
+            <div>
+                <!-- To add a diagram: save it in arch/, copy the pub-fig button from the iiANET
+                     entry, change the file name, and remove "no-fig" from that paper. -->
+                <div id="pubList">
+                    <div class="pub-item no-fig">
+                        <div>
+                            <div class="pub-type">Preprint</div>
+                            <h3 class="pub-title">vGamba: Attentive State Space Bottleneck for Efficient Long-Range Dependencies in Visual Recognition</h3>
+                            <p class="pub-authors"><strong>Yunusa Haruna</strong>, Adamu Lawan, Shamsuddeen Hassan Muhammad, Jiaquan Zhang, Chaoning Zhang</p>
+                            <p class="pub-venue">arXiv (2025, revised 2026)</p>
+                            <div class="pub-links"><a class="btn" href="https://arxiv.org/abs/2503.21262" target="_blank" rel="noopener">Paper</a></div>
+                        </div>
+                    </div>
+                    <div class="pub-item">
+                        <div>
+                            <div class="pub-type">Journal</div>
+                            <h3 class="pub-title">iiANET: Inception Inspired Attention Hybrid Network for Efficient Long-Range Dependency</h3>
+                            <p class="pub-authors"><strong>Yunusa Haruna</strong>, Adamu Lawan, Abdulganiyu Abdu Yusuf</p>
+                            <p class="pub-venue">Transactions on Machine Learning Research (2026)</p>
+                            <div class="pub-links"><a class="btn" href="https://openreview.net/forum?id=HGSjlgFodQ" target="_blank" rel="noopener">Paper</a><a class="btn" href="https://github.com/yunusa2k2/iiANET" target="_blank" rel="noopener">Code</a></div>
+                        </div>
+                        <button class="pub-fig" type="button" onclick="openArchModal('arch/iianet.png','iiANET architecture')" aria-label="Enlarge the iiANET architecture diagram"><img src="arch/iianet.png" alt="iiANET architecture"></button>
+                    </div>
+                    <div class="pub-item no-fig">
+                        <div>
+                            <div class="pub-type">Workshop</div>
+                            <h3 class="pub-title">Tiny-vGamba: Distilling Large Vision-(Language) Knowledge from CLIP into a Lightweight vGamba Network</h3>
+                            <p class="pub-authors"><strong>Yunusa Haruna</strong>, Adamu Lawan, Ismail Abdulrashid, Abdulganiyu Abdu Yusuf</p>
+                            <p class="pub-venue">ICCV Workshops (ECLR), 2025 · Oral</p>
+                            <div class="pub-links"><a class="btn" href="https://doi.org/10.1109/iccvw69036.2025.00324" target="_blank" rel="noopener">Paper</a></div>
+                        </div>
+                    </div>
+                    <div class="pub-item">
+                        <div>
+                            <div class="pub-type">Conference</div>
+                            <h3 class="pub-title">Enhancing Long-Range Dependency with State Space Model and Kolmogorov-Arnold Networks for Aspect-Based Sentiment Analysis (MambaForGCN)</h3>
+                            <p class="pub-authors">Adamu Lawan, Juhua Pu, <strong>Yunusa Haruna</strong>, Aliyu Umar, Muhammad Lawan</p>
+                            <p class="pub-venue">COLING 2025, Abu Dhabi, UAE</p>
+                            <div class="pub-links"><a class="btn" href="https://aclanthology.org/2025.coling-main.148/" target="_blank" rel="noopener">Paper</a></div>
+                        </div>
+                        <button class="pub-fig" type="button" onclick="openArchModal('arch/mambaforgcn.png','MambaForGCN architecture')" aria-label="Enlarge the MambaForGCN architecture diagram"><img src="arch/mambaforgcn.png" alt="MambaForGCN architecture"></button>
+                    </div>
+                    <div class="pub-item no-fig fold-hide">
+                        <div>
+                            <div class="pub-type">Journal</div>
+                            <h3 class="pub-title">KonvLiNA: Integrating Kolmogorov-Arnold Network with Linear Nyström Attention for Feature Fusion in Crop Disease Detection</h3>
+                            <p class="pub-authors"><strong>Yunusa Haruna</strong>, Shiyin Qin, Adamu Lawan, Abdulrahman Hamman Adama Chukkol, Ibrahim Haruna Abdulhamid</p>
+                            <p class="pub-venue">Multimedia Systems, Springer (2026)</p>
+                            <div class="pub-links"><a class="btn" href="https://link.springer.com/article/10.1007/s00530-025-02126-4" target="_blank" rel="noopener">Paper</a></div>
+                        </div>
+                    </div>
+                    <div class="pub-item no-fig fold-hide">
+                        <div>
+                            <div class="pub-type">Journal</div>
+                            <h3 class="pub-title">Exploring the Synergies of Hybrid CNNs and ViTs Architectures for Computer Vision: A Survey</h3>
+                            <p class="pub-authors"><strong>Yunusa Haruna</strong>, Shiyin Qin, Abdulrahman Hamman Adama Chukkol, Abdulganiyu Abdu Yusuf, Isah Bello, Adamu Lawan</p>
+                            <p class="pub-venue">Engineering Applications of Artificial Intelligence, Elsevier (2025)</p>
+                            <div class="pub-links"><a class="btn" href="https://www.sciencedirect.com/science/article/pii/S0952197625000570" target="_blank" rel="noopener">Paper</a><a class="btn" href="https://arxiv.org/abs/2402.02941" target="_blank" rel="noopener">arXiv</a></div>
+                        </div>
+                    </div>
+                    <div class="pub-item no-fig fold-hide">
+                        <div>
+                            <div class="pub-type">Journal</div>
+                            <h3 class="pub-title">Multi-Scale Dual-Stream Visual Feature Extraction and Graph Reasoning for Visual Question Answering</h3>
+                            <p class="pub-authors">Abdulganiyu Abdu Yusuf, Chong Feng, Xianling Mao, Xinyan Li, <strong>Yunusa Haruna</strong>, Ramadhani Ally Duma</p>
+                            <p class="pub-venue">Applied Intelligence, Springer (2025)</p>
+                            <div class="pub-links"><a class="btn" href="https://doi.org/10.1007/s10489-025-06325-4" target="_blank" rel="noopener">Paper</a></div>
+                        </div>
+                    </div>
+                    <div class="pub-item no-fig fold-hide">
+                        <div>
+                            <div class="pub-type">Journal</div>
+                            <h3 class="pub-title">SaRPFF: Self-Attention with Register-Based Pyramid Feature Fusion for Enhanced Rice Leaf Disease Detection</h3>
+                            <p class="pub-authors"><strong>Yunusa Haruna</strong>, Shiyin Qin, Abdulrahman Hamman Adama Chukkol, Isah Bello, Adamu Lawan</p>
+                            <p class="pub-venue">Multimedia Tools and Applications, Springer (2025)</p>
+                            <div class="pub-links"><a class="btn" href="https://doi.org/10.1007/s11042-025-20696-3" target="_blank" rel="noopener">Paper</a><a class="btn" href="https://arxiv.org/abs/2402.16291" target="_blank" rel="noopener">arXiv</a></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="end-row"><button class="fold-btn" type="button" aria-expanded="false" onclick="toggleFold('pubList', this)">Show all</button><a href="https://scholar.google.com/citations?user=u7pm-hAAAAAJ&amp;hl=en" target="_blank" rel="noopener">Full list on Google Scholar →</a></div>
             </div>
-            <div class="pub-list" id="pubList">
-                <div class="pub-item">
-                    <div class="pub-badge-col">
-                        <span class="pub-badge journal">Journal</span>
-                        <div class="pub-arch-thumb placeholder"
-                             onclick="openArchModal('images/arch/cnn_vit_survey.png','Hybrid CNN + ViT Architecture','cnn_vit_survey.png','journal')"
-                             title="View architecture diagram">
-                            <span class="zoom-hint">⤢</span>
-                        </div>
-                    </div>
-                    <div class="pub-content">
-                        <div class="pub-title">Exploring the Synergies of Hybrid CNNs and ViTs Architectures for Computer Vision: A Survey</div>
-                        <div class="pub-venue"><a href="https://www.sciencedirect.com/science/article/pii/S0952197625000570" target="_blank">Engineering Applications of Artificial Intelligence, Elsevier (2025) →</a></div>
-                    </div>
-                </div>
-                <div class="pub-item">
-                    <div class="pub-badge-col">
-                        <span class="pub-badge conf">Conf.</span>
-                        <div class="pub-arch-thumb placeholder"
-                             onclick="openArchModal('arch/mambaforgcn.png','MambaForGCN Architecture','mambaforgcn.png','conf')"
-                             title="View architecture diagram">
-                            <span class="zoom-hint">⤢</span>
-                        </div>
-                    </div>
-                    <div class="pub-content">
-                        <div class="pub-title">MambaForGCN: Enhancing Long-Range Dependency with State Space Model and Kolmogorov-Arnold Networks for Aspect-Based Sentiment Analysis</div>
-                        <div class="pub-venue"><a href="https://aclanthology.org/2025.coling-main.148.pdf" target="_blank">31st ACL COLING, Abu Dhabi, UAE (2025) →</a></div>
+        </section>
+
+        <!-- ── TUTORIALS ── -->
+        <section class="section" id="tutorials">
+            <h2>Tutorials</h2>
+            <div>
+                <!-- To add a video: copy this tut-card block and change the video id (three places),
+                     title and description. For slides, add another button inside tut-links. -->
+                <div class="tut-card">
+                    <a class="tut-thumb" href="https://www.youtube.com/watch?v=AIPSzE24vbU" target="_blank" rel="noopener" aria-label="Watch Lagrange Multipliers Explained Simply on YouTube">
+                        <img src="https://img.youtube.com/vi/AIPSzE24vbU/maxresdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
+                        <span class="tut-play">▶</span>
+                    </a>
+                    <div class="tut-body">
+                        <div class="tut-title">Lagrange Multipliers Explained Simply</div>
+                        <p class="tut-desc">A short, intuitive introduction to constrained optimisation with Lagrange multipliers.</p>
+                        <div class="tut-links"><a class="btn" href="https://www.youtube.com/watch?v=AIPSzE24vbU" target="_blank" rel="noopener">Watch on YouTube</a></div>
                     </div>
                 </div>
-                <div class="pub-item fold-hide">
-                    <div class="pub-badge-col">
-                        <span class="pub-badge journal">Journal</span>
-                        <div class="pub-arch-thumb placeholder"
-                             onclick="openArchModal('images/arch/vqa_dualstream.png','Dual-Stream VQA Architecture','vqa_dualstream.png','journal')"
-                             title="View architecture diagram">
-                            <span class="zoom-hint">⤢</span>
-                        </div>
-                    </div>
-                    <div class="pub-content">
-                        <div class="pub-title">Multi-Scale Dual-Stream Visual Feature Extraction and Graph Reasoning for Visual Question Answering</div>
-                        <div class="pub-venue"><a href="https://doi.org/10.1007/s10489-025-06325-4" target="_blank">Applied Intelligence, Elsevier (2025) →</a></div>
-                    </div>
-                </div>
-                <div class="pub-item fold-hide">
-                    <div class="pub-badge-col">
-                        <span class="pub-badge journal">Journal</span>
-                        <div class="pub-arch-thumb placeholder"
-                             onclick="openArchModal('images/arch/sarpff.png','SaRPFF Architecture','sarpff.png','journal')"
-                             title="View architecture diagram">
-                            <span class="zoom-hint">⤢</span>
-                        </div>
-                    </div>
-                    <div class="pub-content">
-                        <div class="pub-title">SaRPFF: Self-Attention with Register-Based Pyramid Feature Fusion for Enhanced Rice Leaf Disease Detection</div>
-                        <div class="pub-venue"><a href="https://doi.org/10.1007/s11042-025-20696-3" target="_blank">Multimedia Tools and Applications, Springer (2025) →</a></div>
-                    </div>
-                </div>
-            </div>
-            <div class="fold-btn-wrap">
-                <button class="fold-btn" id="pubFoldBtn" onclick="toggleFold('pubList','pubFoldBtn')">
-                    <span>Show more</span> <span class="fold-arrow">↓</span>
-                </button>
             </div>
         </section>
 
         <!-- ── GALLERY ── -->
         <section class="section" id="gallery">
-            <div class="section-header">
-                <span class="section-num">04</span>
-                <h2>Gallery</h2>
-                <div class="section-line"></div>
-            </div>
-
+            <h2>Gallery</h2>
+            <div>
             <!-- Filter tabs -->
             <div class="gallery-tabs">
                 <button class="gtab active" data-filter="all">All</button>
-                <button class="gtab" data-filter="coffee">☕ Coffee</button>
-                <button class="gtab" data-filter="cats">🐱 Cats</button>
-                <button class="gtab" data-filter="life">📍 Life</button>
+                <button class="gtab" data-filter="conference">Conference</button>
+                <button class="gtab" data-filter="research">Research</button>
+                <button class="gtab" data-filter="teaching">Teaching</button>
+                <button class="gtab" data-filter="places">Places</button>
+                <button class="gtab" data-filter="off-duty">Off Duty</button>
             </div>
 
             <!-- Masonry grid
                  ─────────────────────────────────────────────────────
-                 HOW TO ADD PHOTOS:
-                 1. Put images in: images/coffee/, images/cats/, images/life/
-                 2. Copy a .m-item block below, change src, caption, and data-cat
-                 3. data-cat must match one of: coffee | cats | life
+                 HOW TO ADD PHOTOS (10 slots per tab):
+                 1. Save the photo as 01.jpg ... 10.jpg (lowercase .jpg) in the
+                    tab's folder: images/gallery/conference, research, teaching,
+                    places or off-duty
+                 2. Find that slot below and write its text inside m-caption
+                 Slots with no photo stay hidden. A tab with no photos says so.
+                 "All" shows 8 random photos, mixed from every tab. To change the
+                 number, edit ALL_COUNT near the end of this file.
+                 For a .png, change the file name in that slot's data-src.
+                 More than 10: copy a slot and use the next number.
                  ───────────────────────────────────────────────────── -->
+            <p class="gallery-note" id="galleryNote" role="status" hidden>Photos coming soon.</p>
             <div class="masonry" id="masonryGrid">
 
-                <!-- ── LIFE ── -->
-                <div class="m-item" data-cat="coffee">
-                    <img src="images/gallery1.jpg" alt="Coffee break">
-                    <span class="m-cat-tag tag-life">life</span>
-                    <div class="m-caption">Out in the open for a coffee</div>
+                <!-- ── CONFERENCE · images/gallery/conference/ ── -->
+                <div class="m-item" data-cat="conference">
+                    <img data-src="images/gallery/conference/01.jpg" alt="">
+                    <span class="m-cat-tag tag-conference">conference</span>
+                    <div class="m-caption"></div>
                 </div>
-                <div class="m-item" data-cat="life">
-                    <img src="images/gallery2.jpg" alt="Remote work">
-                    <span class="m-cat-tag tag-life">life</span>
-                    <div class="m-caption">Working remotely during Covid-19 lockdown</div>
+                <div class="m-item" data-cat="conference">
+                    <img data-src="images/gallery/conference/02.jpg" alt="">
+                    <span class="m-cat-tag tag-conference">conference</span>
+                    <div class="m-caption"></div>
                 </div>
-                <div class="m-item" data-cat="cats">
-                    <img src="images/gallery3.jpg" alt="Conference">
-                    <span class="m-cat-tag tag-cats">cats</span>
-                    <div class="m-caption">Conference coffee break</div>
+                <div class="m-item" data-cat="conference">
+                    <img data-src="images/gallery/conference/03.jpg" alt="">
+                    <span class="m-cat-tag tag-conference">conference</span>
+                    <div class="m-caption"></div>
                 </div>
-                <div class="m-item" data-cat="life">
-                    <img src="images/gallery4.jpg" alt="Lecture">
-                    <span class="m-cat-tag tag-life">life</span>
-                    <div class="m-caption">Lecture on Genetic Algorithms, Beihang University</div>
+                <div class="m-item" data-cat="conference">
+                    <img data-src="images/gallery/conference/04.jpg" alt="">
+                    <span class="m-cat-tag tag-conference">conference</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="conference">
+                    <img data-src="images/gallery/conference/05.jpg" alt="">
+                    <span class="m-cat-tag tag-conference">conference</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="conference">
+                    <img data-src="images/gallery/conference/06.jpg" alt="">
+                    <span class="m-cat-tag tag-conference">conference</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="conference">
+                    <img data-src="images/gallery/conference/07.jpg" alt="">
+                    <span class="m-cat-tag tag-conference">conference</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="conference">
+                    <img data-src="images/gallery/conference/08.jpg" alt="">
+                    <span class="m-cat-tag tag-conference">conference</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="conference">
+                    <img data-src="images/gallery/conference/09.jpg" alt="">
+                    <span class="m-cat-tag tag-conference">conference</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="conference">
+                    <img data-src="images/gallery/conference/10.jpg" alt="">
+                    <span class="m-cat-tag tag-conference">conference</span>
+                    <div class="m-caption"></div>
                 </div>
 
+                <!-- ── RESEARCH · images/gallery/research/ ── -->
+                <div class="m-item" data-cat="research">
+                    <img data-src="images/gallery/research/01.jpg" alt="">
+                    <span class="m-cat-tag tag-research">research</span>
+                    <div class="m-caption">Working remotely during Covid-19 lockdown</div>
+                </div>
+                <div class="m-item" data-cat="research">
+                    <img data-src="images/gallery/research/02.jpg" alt="">
+                    <span class="m-cat-tag tag-research">research</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="research">
+                    <img data-src="images/gallery/research/03.jpg" alt="">
+                    <span class="m-cat-tag tag-research">research</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="research">
+                    <img data-src="images/gallery/research/04.jpg" alt="">
+                    <span class="m-cat-tag tag-research">research</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="research">
+                    <img data-src="images/gallery/research/05.jpg" alt="">
+                    <span class="m-cat-tag tag-research">research</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="research">
+                    <img data-src="images/gallery/research/06.jpg" alt="">
+                    <span class="m-cat-tag tag-research">research</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="research">
+                    <img data-src="images/gallery/research/07.jpg" alt="">
+                    <span class="m-cat-tag tag-research">research</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="research">
+                    <img data-src="images/gallery/research/08.jpg" alt="">
+                    <span class="m-cat-tag tag-research">research</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="research">
+                    <img data-src="images/gallery/research/09.jpg" alt="">
+                    <span class="m-cat-tag tag-research">research</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="research">
+                    <img data-src="images/gallery/research/10.jpg" alt="">
+                    <span class="m-cat-tag tag-research">research</span>
+                    <div class="m-caption"></div>
+                </div>
+
+                <!-- ── TEACHING · images/gallery/teaching/ ── -->
+                <div class="m-item" data-cat="teaching">
+                    <img data-src="images/gallery/teaching/01.jpg" alt="">
+                    <span class="m-cat-tag tag-teaching">teaching</span>
+                    <div class="m-caption">Lecture on Genetic Algorithms, Beihang University</div>
+                </div>
+                <div class="m-item" data-cat="teaching">
+                    <img data-src="images/gallery/teaching/02.jpg" alt="">
+                    <span class="m-cat-tag tag-teaching">teaching</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="teaching">
+                    <img data-src="images/gallery/teaching/03.jpg" alt="">
+                    <span class="m-cat-tag tag-teaching">teaching</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="teaching">
+                    <img data-src="images/gallery/teaching/04.jpg" alt="">
+                    <span class="m-cat-tag tag-teaching">teaching</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="teaching">
+                    <img data-src="images/gallery/teaching/05.jpg" alt="">
+                    <span class="m-cat-tag tag-teaching">teaching</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="teaching">
+                    <img data-src="images/gallery/teaching/06.jpg" alt="">
+                    <span class="m-cat-tag tag-teaching">teaching</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="teaching">
+                    <img data-src="images/gallery/teaching/07.jpg" alt="">
+                    <span class="m-cat-tag tag-teaching">teaching</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="teaching">
+                    <img data-src="images/gallery/teaching/08.jpg" alt="">
+                    <span class="m-cat-tag tag-teaching">teaching</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="teaching">
+                    <img data-src="images/gallery/teaching/09.jpg" alt="">
+                    <span class="m-cat-tag tag-teaching">teaching</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="teaching">
+                    <img data-src="images/gallery/teaching/10.jpg" alt="">
+                    <span class="m-cat-tag tag-teaching">teaching</span>
+                    <div class="m-caption"></div>
+                </div>
+
+                <!-- ── PLACES · images/gallery/places/ ── -->
+                <div class="m-item" data-cat="places">
+                    <img data-src="images/gallery/places/01.jpg" alt="">
+                    <span class="m-cat-tag tag-places">places</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="places">
+                    <img data-src="images/gallery/places/02.jpg" alt="">
+                    <span class="m-cat-tag tag-places">places</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="places">
+                    <img data-src="images/gallery/places/03.jpg" alt="">
+                    <span class="m-cat-tag tag-places">places</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="places">
+                    <img data-src="images/gallery/places/04.jpg" alt="">
+                    <span class="m-cat-tag tag-places">places</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="places">
+                    <img data-src="images/gallery/places/05.jpg" alt="">
+                    <span class="m-cat-tag tag-places">places</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="places">
+                    <img data-src="images/gallery/places/06.jpg" alt="">
+                    <span class="m-cat-tag tag-places">places</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="places">
+                    <img data-src="images/gallery/places/07.jpg" alt="">
+                    <span class="m-cat-tag tag-places">places</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="places">
+                    <img data-src="images/gallery/places/08.jpg" alt="">
+                    <span class="m-cat-tag tag-places">places</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="places">
+                    <img data-src="images/gallery/places/09.jpg" alt="">
+                    <span class="m-cat-tag tag-places">places</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="places">
+                    <img data-src="images/gallery/places/10.jpg" alt="">
+                    <span class="m-cat-tag tag-places">places</span>
+                    <div class="m-caption"></div>
+                </div>
+
+                <!-- ── OFF DUTY · images/gallery/off-duty/ ── -->
+                <div class="m-item" data-cat="off-duty">
+                    <img data-src="images/gallery/off-duty/01.jpg" alt="">
+                    <span class="m-cat-tag tag-off-duty">off duty</span>
+                    <div class="m-caption">Out in the open for a coffee</div>
+                </div>
+                <div class="m-item" data-cat="off-duty">
+                    <img data-src="images/gallery/off-duty/02.jpg" alt="">
+                    <span class="m-cat-tag tag-off-duty">off duty</span>
+                    <div class="m-caption">Conference coffee break</div>
+                </div>
+                <div class="m-item" data-cat="off-duty">
+                    <img data-src="images/gallery/off-duty/03.jpg" alt="">
+                    <span class="m-cat-tag tag-off-duty">off duty</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="off-duty">
+                    <img data-src="images/gallery/off-duty/04.jpg" alt="">
+                    <span class="m-cat-tag tag-off-duty">off duty</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="off-duty">
+                    <img data-src="images/gallery/off-duty/05.jpg" alt="">
+                    <span class="m-cat-tag tag-off-duty">off duty</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="off-duty">
+                    <img data-src="images/gallery/off-duty/06.jpg" alt="">
+                    <span class="m-cat-tag tag-off-duty">off duty</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="off-duty">
+                    <img data-src="images/gallery/off-duty/07.jpg" alt="">
+                    <span class="m-cat-tag tag-off-duty">off duty</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="off-duty">
+                    <img data-src="images/gallery/off-duty/08.jpg" alt="">
+                    <span class="m-cat-tag tag-off-duty">off duty</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="off-duty">
+                    <img data-src="images/gallery/off-duty/09.jpg" alt="">
+                    <span class="m-cat-tag tag-off-duty">off duty</span>
+                    <div class="m-caption"></div>
+                </div>
+                <div class="m-item" data-cat="off-duty">
+                    <img data-src="images/gallery/off-duty/10.jpg" alt="">
+                    <span class="m-cat-tag tag-off-duty">off duty</span>
+                    <div class="m-caption"></div>
+                </div>
+
+            </div>
+            </div>
+        </section>
+
+        <!-- ── VISITORS ── -->
+        <section class="section" id="visitors">
+            <h2>Visitors</h2>
+            <div>
+                <a href="https://info.flagcounter.com/vhDc" target="_blank" rel="noopener"><img class="visitor-map" id="visitorMap" alt="Visitors by country"></a>
             </div>
         </section>
     </main>
 
-    <!-- ── ARCH LIGHTBOX ── -->
+    <!-- ── DIAGRAM VIEWER ── -->
     <div id="archModal">
-        <div class="arch-modal-inner">
-            <div class="arch-modal-bar">
-                <div class="dot dot-r"></div>
-                <div class="dot dot-y"></div>
-                <div class="dot dot-g"></div>
-                <span class="arch-modal-label" id="archModalFilename">architecture.png</span>
-                <button id="archModalClose" title="Close">✕</button>
-            </div>
-            <div class="arch-modal-img-wrap">
-                <img id="archModalImg" src="" alt="Architecture diagram">
-                <div class="arch-modal-placeholder" id="archModalPlaceholder">
-                    <div class="ph-icon">⬡</div>
-                    <div class="ph-filename" id="archModalPHFilename">architecture.png</div>
-                    <div class="ph-hint">
-                        Drop your architecture image here to replace this placeholder.<br>
-                        Save it as: <code id="archModalPHPath">images/arch/filename.png</code>
-                    </div>
-                </div>
-            </div>
-            <div class="arch-modal-footer">
-                <div class="arch-modal-caption" id="archModalCaption">Architecture diagram</div>
-                <span class="arch-modal-type journal" id="archModalType">Journal</span>
-            </div>
+        <button id="archModalClose" aria-label="Close">✕</button>
+        <div>
+            <img id="archModalImg" src="data:," alt="">
+            <div class="arch-modal-caption" id="archModalCaption"></div>
         </div>
     </div>
 
@@ -1395,25 +1019,12 @@
         </div>
     </div>
 
-    <!-- ── VISITOR MAP ── -->
-    <div class="visitor-wrap">
-        <div class="visitor-inner">
-            <div class="visitor-label">
-                <span class="v-prompt">$</span> visitor_map <span class="v-arg">--live</span>
-            </div>
-            <div class="visitor-map">
-                <a href="https://info.flagcounter.com/vhDc" target="_blank">
-                    <img src="https://s01.flagcounter.com/count2/vhDc/bg_0D1117/txt_00FF88/border_1A2A1A/columns_4/maxflags_20/viewers_1/labels_1/pageviews_1/flags_1/percent_1/"
-                         alt="Flag Counter">
-                </a>
-            </div>
-        </div>
-    </div>
-
     <!-- ── FOOTER ── -->
     <footer>
-        <div class="footer-left">© 2026 <span>Yunusa Haruna</span>. All rights reserved.</div>
-        <div class="footer-right">Oulu · Finland · NewraLab</div>
+        <div class="wrap">
+            <div>© 2026 Yunusa Haruna. All rights reserved.</div>
+            <div>Oulu · Finland · NewraLab</div>
+        </div>
     </footer>
 
     <script>
@@ -1422,7 +1033,7 @@
         const html = document.documentElement;
         const icon = toggle.querySelector('.theme-icon');
 
-        const saved = localStorage.getItem('theme') || 'dark';
+        const saved = localStorage.getItem('theme') || 'light';
         html.setAttribute('data-theme', saved);
         icon.textContent = saved === 'dark' ? '◑' : '●';
 
@@ -1433,6 +1044,16 @@
             localStorage.setItem('theme', isDark ? 'light' : 'dark');
         });
 
+        // ── VISITOR COUNTER ── same counter as before (vhDc), coloured to match light or dark
+        const visitorMap = document.getElementById('visitorMap');
+        function colourVisitors() {
+            const colours = html.getAttribute('data-theme') === 'dark'
+                ? 'bg_0F1513/txt_C9D4CE/border_27332E' : 'bg_FBFCFB/txt_2B3632/border_DDE5E1';
+            visitorMap.src = `https://s01.flagcounter.com/count2/vhDc/${colours}/columns_4/maxflags_20/viewers_1/labels_1/pageviews_1/flags_1/percent_1/`;
+        }
+        colourVisitors();
+        toggle.addEventListener('click', colourVisitors);
+
         // ── SMOOTH SCROLL ──
         document.querySelectorAll('a[href^="#"]').forEach(a => {
             a.addEventListener('click', e => {
@@ -1440,26 +1061,91 @@
                 const target = document.querySelector(a.getAttribute('href'));
                 if (!target) return;
                 const navH = document.querySelector('nav').offsetHeight;
-                const top = a.getAttribute('href') === '#top' ? 0 : target.getBoundingClientRect().top + window.scrollY - navH - 16;
+                const top = a.getAttribute('href') === '#top' ? 0 : target.getBoundingClientRect().top + window.scrollY - navH;
                 window.scrollTo({ top, behavior: 'smooth' });
             });
         });
 
-        // ── MASONRY FILTER ──
+        // ── GALLERY ──
+        const ALL_COUNT = 8; // how many photos "All" shows
         const tabs = document.querySelectorAll('.gtab');
         const allItems = document.querySelectorAll('.m-item');
+        const grid = document.getElementById('masonryGrid');
+        const galleryNote = document.getElementById('galleryNote');
+        let galleryRequest = 0;
+
+        // Loads a slot's photo once; answers false if there is no photo in that slot.
+        function loadPhoto(item) {
+            return item.photo ??= new Promise(resolve => {
+                const img = item.querySelector('img');
+                img.alt = item.querySelector('.m-caption').textContent.trim() || 'Gallery photo';
+                img.onload = () => resolve(true);
+                img.onerror = () => resolve(false);
+                img.src = img.dataset.src;
+            });
+        }
+
+        function shuffle(list) {
+            const a = [...list];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        async function photosIn(items) {
+            const found = await Promise.all(items.map(loadPhoto));
+            return items.filter((item, i) => found[i]);
+        }
+
+        // Takes one random photo from each tab in turn until there are enough.
+        async function randomMix(count) {
+            const groups = {};
+            allItems.forEach(item => (groups[item.dataset.cat] ??= []).push(item));
+            let queues = shuffle(Object.values(groups).map(shuffle));
+            const picked = [];
+            while (picked.length < count && queues.length) {
+                const turn = queues.splice(0, count - picked.length);
+                const found = await Promise.all(turn.map(async queue => {
+                    while (queue.length) {
+                        const item = queue.pop();
+                        if (await loadPhoto(item)) return item;
+                    }
+                }));
+                picked.push(...found.filter(Boolean));
+                queues.push(...turn.filter(queue => queue.length));
+            }
+            return shuffle(picked);
+        }
+
+        async function showGallery(filter) {
+            const request = ++galleryRequest;
+            const items = filter === 'all'
+                ? await randomMix(ALL_COUNT)
+                : await photosIn([...allItems].filter(item => item.dataset.cat === filter));
+            if (request !== galleryRequest) return; // another tab was clicked meanwhile
+            allItems.forEach(item => item.classList.remove('shown'));
+            items.forEach(item => { item.classList.add('shown'); grid.append(item); });
+            galleryNote.hidden = items.length > 0;
+        }
 
         tabs.forEach(tab => {
             tab.addEventListener('click', () => {
                 tabs.forEach(t => t.classList.remove('active'));
                 tab.classList.add('active');
-                const filter = tab.getAttribute('data-filter');
-                allItems.forEach(item => {
-                    const match = filter === 'all' || item.getAttribute('data-cat') === filter;
-                    item.classList.toggle('hidden', !match);
-                });
+                galleryObserver.disconnect();
+                showGallery(tab.dataset.filter);
             });
         });
+
+        // Photos load only when the gallery is near.
+        const galleryObserver = new IntersectionObserver(entries => {
+            if (!entries.some(e => e.isIntersecting)) return;
+            galleryObserver.disconnect();
+            showGallery('all');
+        }, { rootMargin: '800px 0px' });
+        galleryObserver.observe(document.getElementById('gallery'));
 
         // ── LIGHTBOX ──
         const modal    = document.getElementById('imageModal');
@@ -1469,7 +1155,7 @@
         let visibleItems = [], currentIdx = 0;
 
         function getVisible() {
-            return [...allItems].filter(i => !i.classList.contains('hidden'));
+            return [...grid.querySelectorAll('.m-item.shown')];
         }
 
         function openModal(idx) {
@@ -1519,8 +1205,7 @@
                 if (entry.isIntersecting) {
                     navLinks.forEach(a => {
                         const active = a.getAttribute('href') === '#' + entry.target.id;
-                        a.style.color = active ? 'var(--accent)' : '';
-                        a.style.borderBottomColor = active ? 'var(--accent)' : 'transparent';
+                        a.classList.toggle('active', active);
                     });
                 }
             });
@@ -1528,125 +1213,25 @@
 
         sections.forEach(s => observer.observe(s));
         // ── FOLD TOGGLE ──
-        function toggleFold(gridId, btnId) {
-            const grid = document.getElementById(gridId);
-            const btn  = document.getElementById(btnId);
-            const hidden = grid.querySelectorAll('.fold-hide');
-            const isOpen = btn.classList.contains('open');
-            hidden.forEach(el => el.style.display = isOpen ? '' : 'flex');
-            btn.classList.toggle('open', !isOpen);
-            btn.querySelector('span').textContent = isOpen ? 'Show more' : 'Show less';
+        function toggleFold(gridId, btn) {
+            const open = document.getElementById(gridId).classList.toggle('open-all');
+            btn.textContent = open ? 'Show less' : 'Show all';
+            btn.setAttribute('aria-expanded', open);
         }
 
+        // ── DIAGRAM VIEWER ──
+        const archModal = document.getElementById('archModal');
 
-        // ── TERMINAL INTRO ──
-        (function() {
-            const intro   = document.getElementById('terminal-intro');
-            const body    = document.getElementById('ti-body');
-            let   skipped = false;
-
-            const lines = [
-                { type: 'cmd',  text: 'whoami' },
-                { type: 'out',  text: '<span class="ti-name">Yunusa Haruna</span>' },
-                { type: 'cmd',  text: 'cat role.txt' },
-                { type: 'out',  text: '<span class="ti-role">Postdoctoral Researcher · CMVS, University of Oulu</span>' },
-                { type: 'out',  text: '<span class="ti-role">Visiting Researcher · UiT The Arctic University of Norway</span>' },
-                { type: 'cmd',  text: 'echo $RESEARCH' },
-                { type: 'out',  text: 'State-Space Models · Efficient Vision · Medical Imaging' },
-                { type: 'cmd',  text: 'ls projects/' },
-                { type: 'out',  text: 'vGamba/  iiANET/  GaboonNet/  NewraLab/' },
-                { type: 'cmd',  text: './launch_portfolio.sh' },
-                { type: 'out',  text: '✓ Loading ...' },
-            ];
-
-            function dismiss() {
-                if (skipped) return;
-                skipped = true;
-                intro.classList.add('fade-out');
-                setTimeout(() => intro.style.display = 'none', 650);
-            }
-
-            document.addEventListener('keydown', dismiss);
-            intro.addEventListener('click', dismiss);
-
-            let lineIdx = 0, charIdx = 0;
-            let currentEl = null;
-
-            function nextLine() {
-                if (lineIdx >= lines.length) {
-                    setTimeout(dismiss, 700);
-                    return;
-                }
-                const line = lines[lineIdx];
-                const row  = document.createElement('div');
-
-                if (line.type === 'cmd') {
-                    row.innerHTML = '<span class="ti-prompt">❯</span><span class="ti-cmd"></span>';
-                    body.appendChild(row);
-                    currentEl = row.querySelector('.ti-cmd');
-                    typeText(line.text, currentEl, 38, () => {
-                        lineIdx++; charIdx = 0;
-                        setTimeout(nextLine, 180);
-                    });
-                } else {
-                    row.className = 'ti-out';
-                    row.innerHTML = line.text;
-                    body.appendChild(row);
-                    lineIdx++; charIdx = 0;
-                    setTimeout(nextLine, 80);
-                }
-            }
-
-            function typeText(text, el, speed, done) {
-                if (skipped) { done(); return; }
-                if (charIdx < text.length) {
-                    el.textContent += text[charIdx++];
-                    setTimeout(() => typeText(text, el, speed, done), speed + Math.random() * 20);
-                } else {
-                    done();
-                }
-            }
-
-            nextLine();
-        })();
-
-        // ── ARCH LIGHTBOX ──
-        const archModal       = document.getElementById('archModal');
-        const archModalImg    = document.getElementById('archModalImg');
-        const archModalPH     = document.getElementById('archModalPlaceholder');
-        const archModalCap    = document.getElementById('archModalCaption');
-        const archModalType   = document.getElementById('archModalType');
-        const archModalFile   = document.getElementById('archModalFilename');
-        const archModalPHFile = document.getElementById('archModalPHFilename');
-        const archModalPHPath = document.getElementById('archModalPHPath');
-
-        function openArchModal(src, caption, filename, type) {
-            // Try to load the real image; fall back to placeholder
-            const testImg = new Image();
-            testImg.onload = () => {
-                archModalImg.src = src;
-                archModalImg.style.display = 'block';
-                archModalPH.style.display = 'none';
-            };
-            testImg.onerror = () => {
-                archModalImg.style.display = 'none';
-                archModalPH.style.display = 'flex';
-                archModalPHFile.textContent = filename;
-                archModalPHPath.textContent = src;
-            };
-            testImg.src = src;
-
-            archModalCap.textContent = caption;
-            archModalFile.textContent = filename;
-            archModalType.textContent = type === 'journal' ? 'Journal' : 'Conf.';
-            archModalType.className = 'arch-modal-type ' + type;
+        function openArchModal(src, caption) {
+            document.getElementById('archModalImg').src = src;
+            document.getElementById('archModalImg').alt = caption;
+            document.getElementById('archModalCaption').textContent = caption;
             archModal.classList.add('open');
         }
 
         document.getElementById('archModalClose').addEventListener('click', () => archModal.classList.remove('open'));
         archModal.addEventListener('click', e => { if (e.target === archModal) archModal.classList.remove('open'); });
         document.addEventListener('keydown', e => { if (e.key === 'Escape') archModal.classList.remove('open'); });
-
     </script>
 </body>
 </html>
