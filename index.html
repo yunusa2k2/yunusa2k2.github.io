@@ -31,6 +31,9 @@
             --border: #dde5e1;
             --border-bright: #b3c4bc;
             --accent: #1f7a55;
+            --link-2: #2f62a8;
+            --link-3: #a4520f;
+            --link-4: #74479c;
             --on-accent: #ffffff;
             --text: #2b3632;
             --text-dim: #5d6b65;
@@ -46,6 +49,9 @@
             --border: #27332e;
             --border-bright: #44564e;
             --accent: #74cfa2;
+            --link-2: #8fb4ec;
+            --link-3: #f0aa72;
+            --link-4: #c3a3ea;
             --on-accent: #0f1513;
             --text: #c9d4ce;
             --text-dim: #8c9c94;
@@ -63,6 +69,11 @@
         }
 
         a { color: var(--accent); text-decoration: none; }
+
+        /* Links in the text take turns: green, blue, orange, purple (classes set by the script below) */
+        a.link-2 { color: var(--link-2); }
+        a.link-3 { color: var(--link-3); }
+        a.link-4 { color: var(--link-4); }
         :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
         .wrap { max-width: 1080px; margin: 0 auto; padding: 0 2rem; }
 
@@ -1033,6 +1044,9 @@
     </footer>
 
     <script>
+        // Links in the text take turns through four colours, new links included
+        document.querySelectorAll("main p a, .end-row a").forEach((link, i) => link.classList.add("link-" + (i % 4 + 1)));
+
         // ── THEME TOGGLE ──
         const toggle = document.getElementById('theme-toggle');
         const html = document.documentElement;
