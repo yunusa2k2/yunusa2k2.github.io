@@ -289,6 +289,8 @@
 
         .pub-item:first-of-type { padding-top: 0; }
         .pub-item.no-fig { grid-template-columns: minmax(0, 1fr); }
+        /* For very wide diagrams: full width, under the text */
+        .pub-item.wide-fig { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
         .pub-type { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-dim); }
         .pub-title { font-size: 1.12rem; font-weight: 600; line-height: 1.4; color: var(--text-bright); margin: 0.15rem 0 0.35rem; text-wrap: pretty; }
         .pub-authors, .pub-venue { font-size: 0.97rem; line-height: 1.55; color: var(--text-dim); }
@@ -428,7 +430,9 @@
         .modal-nav.mnext { right: 12px; }
         .modal-cap, .modal-counter, .arch-modal-caption { color: #d5dfda; font-size: 0.92rem; text-align: center; margin-top: 0.7rem; }
         .modal-counter { font-family: var(--font-mono); font-size: 0.78rem; margin-top: 0.2rem; }
-        #archModalImg { display: block; max-width: min(1100px, 92vw); max-height: 80vh; background: #fff; padding: 1rem; border-radius: 4px; }
+        #archModalImg { display: block; max-width: min(1500px, 92vw); max-height: 80vh; background: #fff; padding: 1rem; border-radius: 4px; }
+
+        .arch-scroll { max-width: 92vw; overflow-x: auto; }
 
         .visitor-map { display: block; max-width: 100%; border-radius: 4px; }
 
@@ -459,6 +463,8 @@
             .news-item::after { left: 0; }
             .pub-item { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
             .pub-fig { max-width: 260px; }
+            .wide-fig .pub-fig { max-width: none; padding: 2px; }
+            #archModalImg.wide { width: 900px; max-width: none; }
             .tut-card { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
         }
 
@@ -609,7 +615,7 @@
                 <!-- To add a diagram: save it in arch/, copy the pub-fig button from the iiANET
                      entry, change the file name, and remove "no-fig" from that paper. -->
                 <div id="pubList">
-                    <div class="pub-item">
+                    <div class="pub-item wide-fig">
                         <div>
                             <div class="pub-type">Preprint</div>
                             <h3 class="pub-title">vGamba: Attentive State Space Bottleneck for Efficient Long-Range Dependencies in Visual Recognition</h3>
@@ -1026,7 +1032,7 @@
     <div id="archModal">
         <button id="archModalClose" aria-label="Close">✕</button>
         <div>
-            <img id="archModalImg" src="data:," alt="">
+            <div class="arch-scroll"><img id="archModalImg" src="data:," alt=""></div>
             <div class="arch-modal-caption" id="archModalCaption"></div>
         </div>
     </div>
@@ -1247,7 +1253,10 @@
         const archModal = document.getElementById('archModal');
 
         function openArchModal(src, caption) {
-            document.getElementById('archModalImg').src = src;
+            const img = document.getElementById('archModalImg');
+            // Very wide diagrams open larger on phones, and scroll sideways
+            img.onload = () => img.classList.toggle('wide', img.naturalWidth > 2.5 * img.naturalHeight);
+            img.src = src;
             document.getElementById('archModalImg').alt = caption;
             document.getElementById('archModalCaption').textContent = caption;
             archModal.classList.add('open');
