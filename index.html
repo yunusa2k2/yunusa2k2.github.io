@@ -279,9 +279,6 @@
 
         /* ── PUBLICATIONS ── */
         .pub-item {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr);
-            gap: 1.1rem;
             padding: 1.6rem 0;
             border-bottom: 1px solid var(--border);
         }
@@ -293,22 +290,9 @@
         .pub-authors strong { color: var(--text-bright); font-weight: 700; }
         .pub-venue { color: var(--text); font-style: italic; }
         .pub-links { display: flex; gap: 0.5rem; margin-top: 0.8rem; }
+        .pub-links button.btn { font-family: inherit; background: none; cursor: pointer; }
         .pub-links .btn { font-size: 0.85rem; padding: 0.45rem 0.75rem; }
 
-        .pub-fig {
-            background: #fff;
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            padding: 6px;
-            cursor: zoom-in;
-            display: block;
-            width: 50%;
-        }
-
-        /* Very wide diagrams get more width, so that all diagrams look balanced */
-        .wide-fig .pub-fig { width: 75%; }
-        .pub-fig:hover { border-color: var(--accent); }
-        .pub-fig img { width: 100%; display: block; }
         .pub-all { margin-top: 1.5rem; }
 
         .fold-hide { display: none; }
@@ -459,7 +443,6 @@
             .news-item { grid-template-columns: minmax(0, 1fr); gap: 0; padding-left: 1.5rem; }
             .news-item::before { left: 4px; }
             .news-item::after { left: 0; }
-            .pub-fig, .wide-fig .pub-fig { width: 100%; padding: 2px; }
             #archModalImg.wide { width: 900px; max-width: none; }
             .tut-card { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
         }
@@ -608,18 +591,17 @@
         <section class="section" id="publications">
             <h2>Publications</h2>
             <div>
-                <!-- To add a diagram: save it in arch/, copy the pub-fig button from the iiANET
-                     entry and change the file name. Add "wide-fig" to the paper if it is very wide. -->
+                <!-- To add a diagram: save it in arch/, copy the Figure button from the iiANET
+                     entry, and change the file name and caption. -->
                 <div id="pubList">
-                    <div class="pub-item wide-fig">
+                    <div class="pub-item">
                         <div>
                             <div class="pub-type">Preprint</div>
                             <h3 class="pub-title">vGamba: Attentive State Space Bottleneck for Efficient Long-Range Dependencies in Visual Recognition</h3>
                             <p class="pub-authors"><strong>Yunusa Haruna</strong>, Adamu Lawan, Shamsuddeen Hassan Muhammad, Jiaquan Zhang, Chaoning Zhang</p>
                             <p class="pub-venue">arXiv (2025, revised 2026)</p>
-                            <div class="pub-links"><a class="btn" href="https://arxiv.org/abs/2503.21262" target="_blank" rel="noopener">Paper</a></div>
+                            <div class="pub-links"><a class="btn" href="https://arxiv.org/abs/2503.21262" target="_blank" rel="noopener">Paper</a><button class="btn" type="button" onclick="openArchModal('arch/vgamba.png','vGamba: the Gamba cell and its attentive spatial context block')" aria-label="Figure: open the vGamba diagram">Figure</button></div>
                         </div>
-                        <button class="pub-fig" type="button" onclick="openArchModal('arch/vgamba.png','vGamba: the Gamba cell and its attentive spatial context block')" aria-label="Enlarge the vGamba diagram"><img src="arch/vgamba.png" alt="Diagram of the vGamba Gamba cell and its attentive spatial context block"></button>
                     </div>
                     <div class="pub-item">
                         <div>
@@ -627,9 +609,8 @@
                             <h3 class="pub-title">iiANET: Inception Inspired Attention Hybrid Network for Efficient Long-Range Dependency</h3>
                             <p class="pub-authors"><strong>Yunusa Haruna</strong>, Adamu Lawan, Abdulganiyu Abdu Yusuf</p>
                             <p class="pub-venue">Transactions on Machine Learning Research (2026)</p>
-                            <div class="pub-links"><a class="btn" href="https://openreview.net/forum?id=HGSjlgFodQ" target="_blank" rel="noopener">Paper</a><a class="btn" href="https://github.com/yunusa2k2/iiANET" target="_blank" rel="noopener">Code</a></div>
+                            <div class="pub-links"><a class="btn" href="https://openreview.net/forum?id=HGSjlgFodQ" target="_blank" rel="noopener">Paper</a><a class="btn" href="https://github.com/yunusa2k2/iiANET" target="_blank" rel="noopener">Code</a><button class="btn" type="button" onclick="openArchModal('arch/iianet.png','iiANET architecture')" aria-label="Figure: open the iiANET architecture diagram">Figure</button></div>
                         </div>
-                        <button class="pub-fig" type="button" onclick="openArchModal('arch/iianet.png','iiANET architecture')" aria-label="Enlarge the iiANET architecture diagram"><img src="arch/iianet.png" alt="iiANET architecture"></button>
                     </div>
                     <div class="pub-item">
                         <div>
@@ -646,9 +627,8 @@
                             <h3 class="pub-title">Enhancing Long-Range Dependency with State Space Model and Kolmogorov-Arnold Networks for Aspect-Based Sentiment Analysis (MambaForGCN)</h3>
                             <p class="pub-authors">Adamu Lawan, Juhua Pu, <strong>Yunusa Haruna</strong>, Aliyu Umar, Muhammad Lawan</p>
                             <p class="pub-venue">COLING 2025, Abu Dhabi, UAE</p>
-                            <div class="pub-links"><a class="btn" href="https://aclanthology.org/2025.coling-main.148/" target="_blank" rel="noopener">Paper</a></div>
+                            <div class="pub-links"><a class="btn" href="https://aclanthology.org/2025.coling-main.148/" target="_blank" rel="noopener">Paper</a><button class="btn" type="button" onclick="openArchModal('arch/mambaforgcn.png','MambaForGCN architecture')" aria-label="Figure: open the MambaForGCN architecture diagram">Figure</button></div>
                         </div>
-                        <button class="pub-fig" type="button" onclick="openArchModal('arch/mambaforgcn.png','MambaForGCN architecture')" aria-label="Enlarge the MambaForGCN architecture diagram"><img src="arch/mambaforgcn.png" alt="MambaForGCN architecture"></button>
                     </div>
                     <div class="pub-item fold-hide">
                         <div>
