@@ -280,18 +280,13 @@
         /* ── PUBLICATIONS ── */
         .pub-item {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) 190px;
-            gap: 2rem;
-            align-items: start;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 1.1rem;
             padding: 1.6rem 0;
             border-bottom: 1px solid var(--border);
         }
 
         .pub-item:first-of-type { padding-top: 0; }
-        .pub-item.no-fig { grid-template-columns: minmax(0, 1fr); }
-        /* For very wide diagrams: under the text, 75% wide (full width on phones) */
-        .pub-item.wide-fig { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
-        .wide-fig .pub-fig { width: 75%; }
         .pub-type { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-dim); }
         .pub-title { font-size: 1.12rem; font-weight: 600; line-height: 1.4; color: var(--text-bright); margin: 0.15rem 0 0.35rem; text-wrap: pretty; }
         .pub-authors, .pub-venue { font-size: 0.97rem; line-height: 1.55; color: var(--text-dim); }
@@ -307,9 +302,11 @@
             padding: 6px;
             cursor: zoom-in;
             display: block;
-            width: 100%;
+            width: 60%;
         }
 
+        /* Very wide diagrams get more width, so that all diagrams look balanced */
+        .wide-fig .pub-fig { width: 75%; }
         .pub-fig:hover { border-color: var(--accent); }
         .pub-fig img { width: 100%; display: block; }
         .pub-all { margin-top: 1.5rem; }
@@ -462,9 +459,7 @@
             .news-item { grid-template-columns: minmax(0, 1fr); gap: 0; padding-left: 1.5rem; }
             .news-item::before { left: 4px; }
             .news-item::after { left: 0; }
-            .pub-item { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-            .pub-fig { max-width: 260px; }
-            .wide-fig .pub-fig { width: 100%; max-width: none; padding: 2px; }
+            .pub-fig, .wide-fig .pub-fig { width: 100%; padding: 2px; }
             #archModalImg.wide { width: 900px; max-width: none; }
             .tut-card { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
         }
@@ -614,7 +609,7 @@
             <h2>Publications</h2>
             <div>
                 <!-- To add a diagram: save it in arch/, copy the pub-fig button from the iiANET
-                     entry, change the file name, and remove "no-fig" from that paper. -->
+                     entry and change the file name. Add "wide-fig" to the paper if it is very wide. -->
                 <div id="pubList">
                     <div class="pub-item wide-fig">
                         <div>
@@ -636,7 +631,7 @@
                         </div>
                         <button class="pub-fig" type="button" onclick="openArchModal('arch/iianet.png','iiANET architecture')" aria-label="Enlarge the iiANET architecture diagram"><img src="arch/iianet.png" alt="iiANET architecture"></button>
                     </div>
-                    <div class="pub-item no-fig">
+                    <div class="pub-item">
                         <div>
                             <div class="pub-type">Workshop</div>
                             <h3 class="pub-title">Tiny-vGamba: Distilling Large Vision-(Language) Knowledge from CLIP into a Lightweight vGamba Network</h3>
@@ -655,7 +650,7 @@
                         </div>
                         <button class="pub-fig" type="button" onclick="openArchModal('arch/mambaforgcn.png','MambaForGCN architecture')" aria-label="Enlarge the MambaForGCN architecture diagram"><img src="arch/mambaforgcn.png" alt="MambaForGCN architecture"></button>
                     </div>
-                    <div class="pub-item no-fig fold-hide">
+                    <div class="pub-item fold-hide">
                         <div>
                             <div class="pub-type">Journal</div>
                             <h3 class="pub-title">KonvLiNA: Integrating Kolmogorov-Arnold Network with Linear Nyström Attention for Feature Fusion in Crop Disease Detection</h3>
@@ -664,7 +659,7 @@
                             <div class="pub-links"><a class="btn" href="https://link.springer.com/article/10.1007/s00530-025-02126-4" target="_blank" rel="noopener">Paper</a></div>
                         </div>
                     </div>
-                    <div class="pub-item no-fig fold-hide">
+                    <div class="pub-item fold-hide">
                         <div>
                             <div class="pub-type">Journal</div>
                             <h3 class="pub-title">Exploring the Synergies of Hybrid CNNs and ViTs Architectures for Computer Vision: A Survey</h3>
@@ -673,7 +668,7 @@
                             <div class="pub-links"><a class="btn" href="https://www.sciencedirect.com/science/article/pii/S0952197625000570" target="_blank" rel="noopener">Paper</a><a class="btn" href="https://arxiv.org/abs/2402.02941" target="_blank" rel="noopener">arXiv</a></div>
                         </div>
                     </div>
-                    <div class="pub-item no-fig fold-hide">
+                    <div class="pub-item fold-hide">
                         <div>
                             <div class="pub-type">Journal</div>
                             <h3 class="pub-title">Multi-Scale Dual-Stream Visual Feature Extraction and Graph Reasoning for Visual Question Answering</h3>
@@ -682,7 +677,7 @@
                             <div class="pub-links"><a class="btn" href="https://doi.org/10.1007/s10489-025-06325-4" target="_blank" rel="noopener">Paper</a></div>
                         </div>
                     </div>
-                    <div class="pub-item no-fig fold-hide">
+                    <div class="pub-item fold-hide">
                         <div>
                             <div class="pub-type">Journal</div>
                             <h3 class="pub-title">SaRPFF: Self-Attention with Register-Based Pyramid Feature Fusion for Enhanced Rice Leaf Disease Detection</h3>
